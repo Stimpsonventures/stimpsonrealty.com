@@ -309,6 +309,19 @@
       const footer=q('.mls-filter-container-mobile-footer',native);
       const apply=q('.idx-filter-apply-button:not(.idx-filter-apply-button-white)',footer||native);
       if(!footer||!apply)return;
+      // Present the same native choices in compact selects. Let IDX own the
+      // selection and mirror changes made by Clear All or restored map state.
+      for(const [selector,label] of [['.min-beds-filter','Bedrooms'],['.min-baths-filter','Bathrooms']]){
+        const group=q(selector,native),buttons=group&&all('.btn-group button',group);
+        if(!buttons?.length)continue;
+        const select=el('select','r-map-number');select.setAttribute('aria-label',label);
+        buttons.forEach((n,i)=>select.add(new Option(n.textContent.trim(),String(i))));
+        const sync=()=>{select.selectedIndex=Math.max(0,buttons.findIndex(n=>n.classList.contains('active')))};
+        select.onchange=()=>buttons[select.selectedIndex]?.click();
+        const caption=el('label','r-label',label);select.id='r-map-'+label;caption.htmlFor=select.id;
+        group.append(caption,select);group.classList.add('r-number-group');sync();
+        new MutationObserver(sync).observe(group,{subtree:true,attributes:true,attributeFilter:['class']});
+      }
       const toggle=button('r-map-toggle','＋ Advanced Settings  ﹀',()=>{
         const expanded=bar.classList.toggle('r-expanded');
         toggle.setAttribute('aria-expanded',String(expanded));

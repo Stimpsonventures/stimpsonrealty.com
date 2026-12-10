@@ -713,6 +713,43 @@ main.idx-shell.r-stage{--edge:#ded9ce;--gold:#d6a52d;--shadow:0 15px 45px #24201
 .r-stage .r-browse{grid-column:2;grid-row:1;background:#d6a52d;color:#111;padding:15px 20px;text-decoration:none;font:900 11px Arial;letter-spacing:.12em;text-transform:uppercase}
 .r-stage #IDX-main.r-library-view #idx-mlm-saved-properties .row:has(>.mlm-saved-property-single)::before,.r-stage #IDX-main.r-library-view #idx-mlm-saved-properties .row:has(>.mlm-saved-property-single)::after{display:none}
 @media(max-width:490px){.r-stage .r-browse{padding:12px 9px;font-size:10px}}
+/* IDX reserves one viewport for its original scrolling map. The listing grid
+   now scrolls with the document, so its parent must grow through pagination. */
+main.r-stage #IDX-main.IDX-category-results{height:auto!important;max-height:none!important;min-height:0!important;overflow:visible!important;display:flow-root}
+.r-stage #IDX-main .r-results .idx-listing-card__address--state,.r-stage #IDX-main .r-results .IDX-resultsEndAddressCommaOne{display:none!important}
+.r-stage #IDX-main .r-results .idx-listing-card__address--City{display:inline-block;text-transform:capitalize}
+.r-stage #IDX-main .r-results .idx-listing-card__address--street-name:after{content:"";display:block;margin-bottom:3px}
+.r-stage #IDX-main .r-results .idx-listing-card__address :is(.idx-listing-card__address--City,.IDX-resultsEndAddressCommaTwo,.idx-listing-card__address--state-abrv,.idx-listing-card__address--zip){font:400 13px/1.45 Arial;color:#625d54}
+.r-stage #IDX-main .r-results .idx-listing-card__address--zip.IDX-hidden{display:inline!important;position:static!important;visibility:visible!important}
+.r-stage #IDX-main .r-results .r-refine .r-picker summary{line-height:44px!important}
+.r-stage #IDX-main .r-results .r-actions .r-outline[type=button],.r-stage #IDX-main.r-map-page .r-map-heading .r-outline[type=button]{background:white!important;border:1px solid #171717!important;color:#171717!important}
+.r-stage #IDX-main .r-results .r-refine button.r-gold{width:100%;margin-top:20px;padding:0 8px}
+.r-stage #IDX-main.r-detail #IDX-detailsSlidesActions>.IDX-inline-buttons{margin:0;align-items:center}
+.r-stage #IDX-main.r-detail #IDX-detailsSlidesActions>.IDX-inline-buttons>:is(.IDX-tooltip-wrapper,.r-gallery-tools){width:auto!important;flex:0 1 auto;margin:0;padding:0}
+.r-stage #IDX-main.r-detail #IDX-detailsSlidesActions .r-gallery-tools a,.r-stage #IDX-main.r-detail #IDX-detailsPhotoGalleryLink{width:auto!important;flex:0 1 auto;min-width:0;height:auto;min-height:39px;margin:0;padding:10px 13px}
+.r-stage #IDX-main.r-detail #IDX-removeProperty:before{content:"♥";color:#c52035;font:21px/1 Arial;margin-right:5px}
+.r-stage #IDX-main.r-detail #IDX-detailsContact :is(.IDX-controls,.IDX-control-group,.IDX-form-group--PL){width:100%!important;max-width:none!important;float:none;margin:0 0 12px;padding:0}
+.r-stage #IDX-main.r-detail #IDX-detailsContact :is(textarea,.IDX-input){width:100%!important;max-width:none;box-sizing:border-box}
+.r-stage #IDX-main.r-detail #IDX-detailsContact :is(button[type=submit],input[type=submit],#IDX-submitBtn){background:#d6a52d!important;color:#111!important;border:0!important;width:100%;min-height:47px}
+.r-stage #IDX-main .r-map-grid .r-number-group>:not(.r-label,.r-map-number){display:none!important}
+.r-stage #IDX-main .r-map-grid .r-number-group,.r-stage #IDX-main .r-map-grid .property-type-filter-container{margin:0!important;padding:0!important;align-self:end}
+.r-stage #IDX-main .r-map-grid .r-number-group .r-label{margin:0 0 7px!important}
+.r-stage #IDX-main .r-map-grid .r-map-number{display:block;width:100%;height:46px;margin:0}
+.r-stage #IDX-main.r-map-page .r-map-grid .property-type-filter-container select{margin:0!important}
+.r-stage #IDX-main.r-map-page #fly-to-options-containers .vue-tags-input{margin:0;width:100%;max-width:100%}
+.r-stage #IDX-main.r-map-page .r-map-grid #fly-to-options-containers{max-width:100%}
+.r-stage #IDX-main.r-map-page .r-map-grid .ti-new-tag-input-wrapper input{font:13px Arial}
+.r-stage #IDX-main.r-library-view .mlm-saved-property-single .mlm-saved-property{height:auto!important;min-height:0!important;aspect-ratio:auto;background-size:100% auto;background-position:center top;background-repeat:no-repeat;padding:0;overflow:hidden;border:0;border-radius:0}
+.r-stage #IDX-main.r-library-view .mlm-saved-property-single .mlm-saved-property:before{content:"";display:block;aspect-ratio:1.65;width:100%}
+.r-stage #IDX-main.r-library-view .mlm-saved-property__overlay{background:none!important;opacity:0}
+.r-stage #IDX-main.r-library-view .mlm-prop__details{position:relative!important;inset:auto!important;padding:17px;background:white;color:#171717;text-shadow:none;text-align:left}
+.r-stage #IDX-main.r-library-view .mlm-prop__details span{color:#171717!important;text-shadow:none!important;font:14px/1.5 Arial}
+.r-stage #IDX-main.r-library-view .mlm-prop__details .single-prop-listingPrice{display:block;font:800 25px/1.35 Arial;letter-spacing:-.045em}
+.r-stage #IDX-main.r-library-view .mlm-prop__details .single-prop-address{display:block;font:700 15px/1.45 Arial;margin-top:7px;text-transform:capitalize}
+.r-stage #IDX-main.r-library-view .mlm-prop__details:after{content:"VIEW PROPERTY  →";display:block;margin-top:14px;color:#926c18;font:900 10px Arial;letter-spacing:.13em}
+.r-stage #IDX-main.r-library-view .mlm-prop__favorite{z-index:3}
+.r-stage #IDX-main.r-library-view .mlm-saved-property-single{align-self:start}
+@media(max-width:790px){.r-stage #IDX-main.r-detail #IDX-detailsSlidesActions .r-gallery-tools a{font-size:10px;padding:9px 7px}}
 </style>
 <style>.IDX-registrationModal.sr-signup {
   position:fixed!important;top:50%!important;left:50%!important;transform:translate(-50%,-50%);
@@ -1498,6 +1535,19 @@ main.idx-shell.r-stage{--edge:#ded9ce;--gold:#d6a52d;--shadow:0 15px 45px #24201
       const footer=q('.mls-filter-container-mobile-footer',native);
       const apply=q('.idx-filter-apply-button:not(.idx-filter-apply-button-white)',footer||native);
       if(!footer||!apply)return;
+      // Present the same native choices in compact selects. Let IDX own the
+      // selection and mirror changes made by Clear All or restored map state.
+      for(const [selector,label] of [['.min-beds-filter','Bedrooms'],['.min-baths-filter','Bathrooms']]){
+        const group=q(selector,native),buttons=group&&all('.btn-group button',group);
+        if(!buttons?.length)continue;
+        const select=el('select','r-map-number');select.setAttribute('aria-label',label);
+        buttons.forEach((n,i)=>select.add(new Option(n.textContent.trim(),String(i))));
+        const sync=()=>{select.selectedIndex=Math.max(0,buttons.findIndex(n=>n.classList.contains('active')))};
+        select.onchange=()=>buttons[select.selectedIndex]?.click();
+        const caption=el('label','r-label',label);select.id='r-map-'+label;caption.htmlFor=select.id;
+        group.append(caption,select);group.classList.add('r-number-group');sync();
+        new MutationObserver(sync).observe(group,{subtree:true,attributes:true,attributeFilter:['class']});
+      }
       const toggle=button('r-map-toggle','＋ Advanced Settings  ﹀',()=>{
         const expanded=bar.classList.toggle('r-expanded');
         toggle.setAttribute('aria-expanded',String(expanded));
