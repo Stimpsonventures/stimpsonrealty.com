@@ -300,9 +300,18 @@
     const head=heading('Browse by location','Explore East Idaho.');
     head.classList.add('r-map-heading');wrap.before(head);
     root.classList.add('r-map-page');
+    const switchView=button('r-list-switch','List view',()=>{
+      const listOnly=root.classList.toggle('r-list-only');
+      switchView.textContent=listOnly?'Map view':'List view';
+      switchView.setAttribute('aria-pressed',String(listOnly));
+      requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));
+    });
+    switchView.setAttribute('aria-pressed','false');
     // Use the complete IDX filter form on both breakpoints. Its Apply action
     // preserves the map bounds, drawn shapes, markers and matching cards.
     function mount(){
+      const toolbar=q('#prime-map-search--results--header');
+      if(toolbar&&!toolbar.contains(switchView))toolbar.append(switchView);
       const bar=q('#prime-map-search--filter-bar'),native=q('.mls-filter-container-mobile');
       if(!bar||!native||!q('.sqft-filter-container input',native)||!q('.min-price-filter select',native))return;
       if(q('.r-map-toggle',bar))return;

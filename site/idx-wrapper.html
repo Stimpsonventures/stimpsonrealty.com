@@ -750,6 +750,32 @@ main.r-stage #IDX-main.IDX-category-results{height:auto!important;max-height:non
 .r-stage #IDX-main.r-library-view .mlm-prop__favorite{z-index:3}
 .r-stage #IDX-main.r-library-view .mlm-saved-property-single{align-self:start}
 @media(max-width:790px){.r-stage #IDX-main.r-detail #IDX-detailsSlidesActions .r-gallery-tools a{font-size:10px;padding:9px 7px}}
+/* Loaded cards have one more wrapper than IDX's loading placeholders. */
+.r-stage #IDX-main.r-library-view #idx-mlm-saved-properties .panel-body>.row:has(.idx-mlm-single-saved-property){display:block}
+.r-stage #IDX-main.r-library-view #idx-mlm-saved-properties .row>div:has(>.idx-mlm-single-saved-property){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start;width:100%}
+.r-stage #IDX-main.r-library-view .idx-mlm-single-saved-property{float:none;width:100%;min-width:0;padding:0;margin:0}
+.r-stage #IDX-main.r-library-view .mlm-saved-property .IDX-reduced{position:absolute;left:12px;top:12px;z-index:1}
+@media(max-width:950px){.r-stage #IDX-main.r-library-view #idx-mlm-saved-properties .row>div:has(>.idx-mlm-single-saved-property){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.r-stage #IDX-main.r-library-view #idx-mlm-saved-properties .row>div:has(>.idx-mlm-single-saved-property){grid-template-columns:1fr}}
+.r-stage #IDX-main.r-map-page #prime-map-search--results{background:#fff;border:1px solid var(--edge);box-sizing:border-box}
+.r-stage #IDX-main.r-map-page #prime-map-search--results--header{display:flex;align-items:center;justify-content:space-between;grid-column:1/-1;gap:8px;min-height:48px;background:white}
+.r-stage #IDX-main.r-map-page .r-list-switch{background:#171717;color:#fff;border:0;padding:12px 15px;text-transform:uppercase;font:900 10px Arial;letter-spacing:.1em;cursor:pointer}
+.r-stage #IDX-main.r-map-page .listing-card__parent{width:100%;min-width:0;margin:0;padding:0;align-self:start;background:white;border:1px solid #e7e3dc;border-radius:0;overflow:hidden;box-shadow:0 6px 23px #00000009}
+.r-stage #IDX-main.r-map-page .listing-card__wrap,.r-stage #IDX-main.r-map-page .listing-card__image--wrap{height:auto;min-height:0;aspect-ratio:1.65;width:100%;padding:0;border-radius:0;overflow:hidden}
+.r-stage #IDX-main.r-map-page .listing-card__image--link,.r-stage #IDX-main.r-map-page .listing-card__image--wrap img{display:block;width:100%;height:100%;object-fit:cover;border-radius:0}
+.r-stage #IDX-main.r-map-page .listing-card__details{padding:14px;text-align:left}
+.r-stage #IDX-main.r-map-page .listing-card__price{font:800 21px Arial;letter-spacing:-.035em;color:#171717}
+.r-stage #IDX-main.r-map-page .listing-card__core-fields{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;color:#56514a;font:12px Arial}
+.r-stage #IDX-main.r-map-page .listing-card__address{white-space:normal;font:700 13px/1.4 Arial;color:#171717}
+.r-stage #IDX-main.r-map-page .listing-card__additional-info{padding:0 14px 12px}
+@media(min-width:991px){
+ .r-stage #IDX-main.r-map-page #prime-map-search--main-content-container{height:690px;max-height:none}
+ .r-stage #IDX-main.r-map-page #prime-map-search--map{width:51%;height:690px}
+ .r-stage #IDX-main.r-map-page #prime-map-search--results{display:grid;width:49%;height:690px;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:13px;padding:0 18px 18px;overflow:auto}
+ .r-stage #IDX-main.r-map-page.r-list-only #prime-map-search--map{display:none}
+ .r-stage #IDX-main.r-map-page.r-list-only #prime-map-search--results{width:100%;grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:990px){.r-stage #IDX-main.r-map-page .r-list-switch{display:none}}
 </style>
 <style>.IDX-registrationModal.sr-signup {
   position:fixed!important;top:50%!important;left:50%!important;transform:translate(-50%,-50%);
@@ -1526,9 +1552,18 @@ main.r-stage #IDX-main.IDX-category-results{height:auto!important;max-height:non
     const head=heading('Browse by location','Explore East Idaho.');
     head.classList.add('r-map-heading');wrap.before(head);
     root.classList.add('r-map-page');
+    const switchView=button('r-list-switch','List view',()=>{
+      const listOnly=root.classList.toggle('r-list-only');
+      switchView.textContent=listOnly?'Map view':'List view';
+      switchView.setAttribute('aria-pressed',String(listOnly));
+      requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));
+    });
+    switchView.setAttribute('aria-pressed','false');
     // Use the complete IDX filter form on both breakpoints. Its Apply action
     // preserves the map bounds, drawn shapes, markers and matching cards.
     function mount(){
+      const toolbar=q('#prime-map-search--results--header');
+      if(toolbar&&!toolbar.contains(switchView))toolbar.append(switchView);
       const bar=q('#prime-map-search--filter-bar'),native=q('.mls-filter-container-mobile');
       if(!bar||!native||!q('.sqft-filter-container input',native)||!q('.min-price-filter select',native))return;
       if(q('.r-map-toggle',bar))return;
