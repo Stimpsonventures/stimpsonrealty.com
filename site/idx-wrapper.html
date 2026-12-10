@@ -235,6 +235,11 @@ html:root{--idx-primary-color:#8a6410;--idx-button-color:#111;--idx-button-text-
   .idx-shell .sr-Next {margin-left:auto}
 }
 /* Round 10 typography and form controls. Keep IDX's native Select2 popovers. */
+/* Keep the accessible backing select from extending past the address form. */
+.idx-shell #IDX-main #IDX-searchForm select.select2-hidden-accessible {
+  width:1px!important; min-width:0!important; max-width:1px!important;
+  height:1px!important; min-height:0!important; padding:0!important; border:0!important;
+}
 .idx-shell:has(.sr-search-bar) {background:#f3f0e8}
 .idx-shell #IDX-main:is(.IDX-category-search,.IDX-category-user) {max-width:1240px;margin-inline:auto}
 .idx-shell #IDX-main .sr-heading {margin:0 0 24px;text-align:left}
