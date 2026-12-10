@@ -1,0 +1,51 @@
+.IDX-registrationModal.sr-signup {
+  position:fixed!important;top:50%!important;left:50%!important;transform:translate(-50%,-50%);
+  box-sizing:border-box;width:min(510px,calc(100vw - 28px))!important;height:auto!important;
+  max-height:calc(100dvh - 30px);overflow:auto;padding:0;border:0;border-radius:6px;
+  box-shadow:0 22px 75px #0005;background:#fff;color:#191916;font:16px/1.5 Arial,sans-serif
+}
+.IDX-registrationModal.sr-signup .ui-dialog-titlebar {
+  position:relative;background:#f8f5ee;border:0;border-top:4px solid #c49532;border-radius:0;
+  padding:26px 48px 19px 30px;text-align:left
+}
+.IDX-registrationModal.sr-signup .ui-dialog-titlebar::before {
+  content:"STIMPSON REALTY";display:block;color:#765515;font:800 10px/1.6 Arial,sans-serif;letter-spacing:.22em;margin-bottom:9px
+}
+.IDX-registrationModal.sr-signup .ui-dialog-title {
+  display:block;float:none;white-space:normal;width:auto;margin:0;color:#181815;text-transform:none;
+  font:700 clamp(24px,4vw,30px)/1.16 Arial,sans-serif;letter-spacing:-.035em
+}
+.IDX-registrationModal.sr-signup .ui-dialog-titlebar-close {
+  position:absolute;top:7px;right:6px;margin:0;padding:0;width:42px;height:42px;
+  display:grid;place-items:center;filter:none;color:#27251f;background:none;border:0;opacity:1;cursor:pointer;text-decoration:none
+}
+.IDX-registrationModal.sr-signup .ui-dialog-titlebar-close span {position:absolute;clip-path:inset(50%)}
+.IDX-registrationModal.sr-signup .ui-dialog-titlebar-close::after {content:"×";font:25px Arial}
+.IDX-registrationModal.sr-signup #IDX-registration {
+  padding:20px 30px 24px;box-sizing:border-box;height:auto!important;min-height:0!important;max-height:none!important;
+  background:white;color:#28251f;font:15px/1.55 Arial,sans-serif;overflow:visible
+}
+.sr-signup #IDX-registrationMessage {margin:0 0 20px;color:#46433d;text-align:left;font:16px/1.55 Arial,sans-serif}
+.sr-signup #IDX-signupForm .IDX-customRegistrationFields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.sr-signup #IDX-signupForm .IDX-customRegistrationFields>* {grid-column:1/-1;float:none;width:auto;min-width:0;margin:0;padding:0}
+.sr-signup #IDX-signupForm .IDX-customRegistrationFields :is(#IDX-firstName-group,#IDX-lastName-group){grid-column:auto}
+.sr-signup #IDX-signupForm label {display:block;color:#24231f;font:700 13px/1.4 Arial,sans-serif;letter-spacing:0;text-transform:none;text-align:left}
+.sr-signup #IDX-signupForm #IDX-phone-group label:not(:has(.IDX-required))::after {content:" (optional)";font-weight:400;color:#605d56}
+.sr-signup #IDX-signupForm .IDX-controls input:not([type=hidden],[type=checkbox],[type=radio]) {
+  box-sizing:border-box;width:100%;height:44px;border:1px solid #aaa59b;border-radius:3px;padding:9px;margin:5px 0 0;background:white;color:#141414;font:16px Arial
+}
+.sr-signup #IDX-registration :focus-visible {outline:2px solid #8b6209;outline-offset:2px}
+.sr-signup #IDX-registration .IDX-googleRecaptchaPolicy {font:11px/1.5 Arial;color:#615e57;margin:16px 0;text-align:center}
+.sr-signup #IDX-registration a {color:#694b0a;text-decoration:underline;text-underline-offset:3px}
+.sr-signup #IDX-registration #IDX-signupForm #IDX-submitBtn {
+  display:block;width:100%;padding:14px 12px;background:#d6a52d;border:1px solid #d6a52d;border-radius:3px;color:#161510;
+  font:700 16px/1.35 Arial;letter-spacing:0;text-transform:none;cursor:pointer
+}
+.sr-signup #IDX-registration #IDX-signupForm #IDX-submitBtn:hover {background:#171717;color:white;border-color:#171717}
+.sr-signup #IDX-registration p:has(#IDX-toggleLogIn) {text-align:center;margin:16px 0 0;font-size:14px}
+.sr-signup #IDX-registration #IDX-toggleLogIn {float:none;font-weight:bold}
+@media(max-width:460px){
+  .IDX-registrationModal.sr-signup #IDX-registration {padding:17px 19px}
+  .IDX-registrationModal.sr-signup .ui-dialog-titlebar {padding:20px 40px 16px 19px}
+  .sr-signup #IDX-signupForm .IDX-customRegistrationFields {grid-template-columns:minmax(0,1fr);gap:12px}
+}

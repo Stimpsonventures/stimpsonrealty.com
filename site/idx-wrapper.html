@@ -195,6 +195,252 @@ html:root{--idx-primary-color:#8a6410;--idx-button-color:#111;--idx-button-text-
 .IDX-registrationModal a{color:#8a6410}
 @media(max-width:760px){.idx-shell{padding:24px 16px 56px}.idx-shell #IDX-contactInformation{flex:1 1 auto;min-width:0}}
 </style>
+<style>@media(min-width:761px) and (max-width:1150px) {
+  header.nav .menu {display:block}
+  header.nav nav {display:none;position:absolute;top:100%;left:0;right:0;background:#111;padding:20px 5vw;
+    flex-direction:column;align-items:flex-start;max-height:calc(100vh - 135px);overflow:auto}
+  header.nav nav.open {display:flex}
+}
+.idx-shell .sr-search-bar {
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;
+  background:#383632;margin:0 auto 26px;max-width:1240px;
+}
+.idx-shell .sr-search-bar a {
+  display:flex;align-items:center;justify-content:center;min-height:50px;padding:0 6px;
+  color:white;background:#171717;text-decoration:none;text-transform:uppercase;
+  font:700 12px/1.35 Arial,sans-serif;letter-spacing:.09em;text-align:center;
+}
+.idx-shell .sr-search-bar a:last-child::before {content:'♡';color:#ff8389;font-size:21px;margin-right:8px}
+.idx-shell .sr-search-bar a:is(:hover,:focus-visible,[aria-current]) {color:#f2ce77;box-shadow:inset 0 -3px #d6a52d;outline-offset:-4px}
+.idx-shell #IDX-main .sr-omit,.idx-shell .sr-steps {display:none!important}
+.idx-shell .sr-search-bar ~ #IDX-main.IDX-category-map .idx-nav-button-container:has(.idx-nav-button):not(:has(a:not(.idx-nav-button),button,input)) {display:none!important}
+.idx-shell #IDX-main .idx-listing-card__action.IDX-removeProperty i.fa {color:#c52035}
+.idx-shell #IDX-main .sr-search-note {padding:24px;background:#f6f4ef;border-top:3px solid #d6a52d;text-align:left}
+.idx-shell #IDX-main #IDX-searchForm {padding:clamp(16px,3vw,36px);border:1px solid #ded9ce;background:white;box-sizing:border-box}
+.idx-shell #IDX-main #IDX-searchForm :is(input[type=text],select) {border-radius:0;font-size:16px}
+.idx-shell #IDX-main #IDX-formSubmit {background:#171717;color:white;font-weight:700;letter-spacing:.06em;min-height:44px}
+@media(min-width:791px) {
+  .idx-shell #IDX-searchPageWrapper:has(>form + .sr-search-note) {display:grid;grid-template-columns:minmax(0,2fr) minmax(240px,1fr);gap:24px;align-items:start}
+  .idx-shell #IDX-searchPageWrapper:has(>.sr-search-note)>* {grid-column:1/-1}
+  .idx-shell #IDX-searchPageWrapper>.sr-search-note {grid-column:2;grid-row:2}
+  .idx-shell #IDX-searchPageWrapper>form:has(+ .sr-search-note) {grid-column:1;grid-row:2;width:100%;min-width:0}
+}
+@media(max-width:790px) {
+  .idx-shell .sr-search-bar {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .idx-shell .sr-search-bar a {min-height:44px;font-size:11px}
+  .idx-shell .sr-search-bar a:last-child {grid-column:1/-1}
+  .idx-shell #IDX-detailsTopNav .sr-has-step {display:none!important}
+  .idx-shell #IDX-main .sr-steps {display:flex!important;align-items:center;gap:12px;background:white;padding:0 4px}
+  .idx-shell #IDX-main .sr-steps a {display:flex;align-items:center;min-height:44px;color:#685019;font:600 12px/1.4 Arial,sans-serif;text-decoration:underline;text-underline-offset:4px}
+  .idx-shell .sr-Next {margin-left:auto}
+}
+/* Round 10 typography and form controls. Keep IDX's native Select2 popovers. */
+.idx-shell:has(.sr-search-bar) {background:#f3f0e8}
+.idx-shell #IDX-main:is(.IDX-category-search,.IDX-category-user) {max-width:1240px;margin-inline:auto}
+.idx-shell #IDX-main .sr-heading {margin:0 0 24px;text-align:left}
+.idx-shell #IDX-main .sr-heading small,.idx-shell #IDX-main .sr-detail-label {
+  display:block;font:900 11px/1.5 Arial,sans-serif;letter-spacing:.19em;text-transform:uppercase;color:#765510
+}
+.idx-shell #IDX-main .sr-heading h2 {margin:8px 0 0;font:700 clamp(25px,3vw,38px)/1.12 Arial,sans-serif;letter-spacing:-.025em;color:#171717}
+.idx-shell #IDX-main .sr-heading p {font:16px/1.55 Arial,sans-serif;color:#514d45;margin:12px 0 0}
+.idx-shell #IDX-main .sr-search-note {background:#171717;padding:clamp(22px,3vw,36px)}
+.idx-shell #IDX-main .sr-search-note .sr-heading {margin:0}
+.idx-shell #IDX-main .sr-search-note small {color:#edc15d}
+.idx-shell #IDX-main .sr-search-note h2 {font-size:26px;color:white}
+.idx-shell #IDX-main .sr-search-note p {color:#f3f0e8}
+.idx-shell #IDX-main #IDX-searchForm,.idx-shell #IDX-main #IDX-leadLoginContainer {box-shadow:0 15px 45px #2420190b;background:white}
+.idx-shell #IDX-main #IDX-searchForm :is(.IDX-title--PL,.IDX-control-label,.sr-residential>div>label) {
+  display:block;color:#292721;font:700 13px/1.4 Arial,sans-serif;letter-spacing:.02em;margin:0 0 7px;text-align:left
+}
+.idx-shell #IDX-main #IDX-searchForm :is(.select2-selection,.select2-choice,#IDX-address,#IDX-listingID,.sr-residential summary,#sr-year) {
+  border:1px solid #bcb5a8;border-radius:0;min-height:46px;background-color:white;color:#171717;box-sizing:border-box
+}
+.idx-shell #IDX-main #IDX-searchForm .select2-selection--single {display:flex;align-items:center}
+.idx-shell #IDX-main #IDX-searchForm .select2-selection__arrow {height:100%;width:38px}
+.idx-shell #IDX-main #IDX-searchForm .select2-selection__arrow b,.sr-residential summary::after {
+  content:"";display:block;position:absolute;top:50%;right:17px;left:auto;width:8px;height:8px;margin:-6px 0 0;
+  border:solid #514d45;border-width:0 1.7px 1.7px 0;transform:rotate(45deg)
+}
+.sr-residential details[open] summary::after {transform:rotate(225deg);margin-top:-1px}
+.idx-shell #IDX-main #IDX-formSubmit,.idx-shell #IDX-main #IDX-loginSubmit {
+  color:#111;background:#d6a52d;border:1px solid #d6a52d;border-radius:0;padding:14px 25px;
+  font:800 13px/1.45 Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase
+}
+.idx-shell #IDX-main #IDX-formSubmit:hover,.idx-shell #IDX-main #IDX-loginSubmit:hover {background:#171717;color:#fff}
+.idx-shell #IDX-main :is(a,button,input,summary,select):focus-visible {outline:3px solid #946909;outline-offset:3px}
+.idx-shell #IDX-main .sr-residential {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:20px 0 28px;clear:both}
+.idx-shell #IDX-main .sr-residential[hidden],.idx-shell #IDX-main .sr-residential [hidden] {display:none!important}
+.sr-residential details {position:relative}
+.idx-shell #IDX-main .sr-residential summary,.idx-shell #IDX-main #sr-year {position:relative;display:block;width:100%;padding:11px 40px 11px 12px;font:16px/22px Arial,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.sr-residential summary::-webkit-details-marker {display:none}
+.sr-residential details>div {position:absolute;z-index:40;inset:calc(100% + 3px) 0 auto;background:white;box-shadow:0 12px 28px #17171726;border:1px solid #bcb5a8;max-height:min(300px,45vh);overflow:auto}
+.idx-shell #IDX-main .sr-residential details label {display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;margin:0;color:#171717;font:15px Arial,sans-serif;cursor:pointer}
+.sr-residential details label:hover {background:#f3f0e8}
+.idx-shell #IDX-main .sr-residential input[type=checkbox] {width:18px;height:18px;margin:0;accent-color:#765510}
+.idx-shell #IDX-main .sr-detail-label {margin:12px 0}
+.idx-shell #IDX-main #IDX-detailsHeaderActions a[href="#removeProperty"]::before {content:"♥";color:#ed495d;margin-right:7px;font-size:21px}
+.idx-shell #IDX-main .IDX-resultsSaveProperty :is([aria-pressed=true],[aria-label*="Unfavorite" i]) {color:#be1733}
+.idx-shell #IDX-main .IDX-resultsSaveProperty :is([aria-pressed=true],[aria-label*="Unfavorite" i]) svg {fill:#be1733}
+.idx-shell #IDX-main .idx-listing-card {border-radius:0;border:1px solid #ded9ce;background:white}
+@media(max-width:790px){
+  .idx-shell #IDX-main .sr-residential {grid-template-columns:minmax(0,1fr)}
+  .idx-shell #IDX-main .sr-search-note {margin-top:18px}
+  .idx-shell #IDX-main #IDX-formSubmit {width:100%}
+}
+.idx-shell #IDX-main.IDX-page-address #IDX-searchForm .IDX-search__content {width:100%;max-width:none;flex-basis:100%}
+.idx-shell #IDX-main.IDX-page-address .IDX-address-search__group {width:100%;max-width:none}
+.idx-shell #IDX-main .sr-more {display:block;width:100%;padding:15px 0;margin:12px 0 20px;background:white;border:0;border-block:1px solid #ded9ce;color:#695019;text-align:left;cursor:pointer;font:800 13px/1.4 Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase}
+.idx-shell #IDX-main .sr-more:hover {color:#171717;background:#faf9f6}
+.idx-shell #IDX-main #IDX-advancedSearchFields .select2-container {width:100%!important;max-width:100%}
+.idx-shell #IDX-main .sr-more + .IDX-advanced-fields__header .IDX-advanced-fields__title {display:none}
+.idx-shell #IDX-main .sr-more[aria-expanded=false] + .IDX-advanced-fields__header {display:none}
+@media(max-width:790px){
+  .idx-shell #IDX-main #IDX-searchForm :is(input:not([type=checkbox]),select) {font-size:16px}
+  .idx-shell #IDX-main .sr-residential details>div {max-height:min(240px,40vh)}
+}
+.idx-shell .sr-library {
+  display:flex;max-width:1240px;margin:0 auto 24px;background:white;border-bottom:1px solid #ded9ce
+}
+.idx-shell .sr-library a {
+  flex:1;padding:16px 8px;border-bottom:3px solid transparent;text-align:center;text-decoration:none;
+  color:#514d45;font:700 15px/1.4 Arial,sans-serif
+}
+.idx-shell .sr-library a:is([aria-current],:hover,:focus-visible) {border-color:#d6a52d;color:#171717;background:#faf9f6}
+.idx-shell #IDX-main.IDX-page-myaccount .mlm-card {border:1px solid #ded9ce;border-radius:0;background:white}
+.idx-shell #IDX-main.IDX-page-myaccount .mlm-bar {border-radius:0;background:#171717;color:white}
+.idx-shell #IDX-main.IDX-page-myaccount .mlm-bar a {color:#f2ce77}
+.idx-shell #IDX-main.IDX-page-myaccount .mlm-navbar__inverse {background:#171717;border-radius:0}
+.idx-shell #IDX-main.IDX-page-myaccount .mlm-navbar__inverse a.dropdown-toggle,
+.idx-shell #IDX-main.IDX-page-myaccount .mlm-navbar__inverse a[href="#/"] {color:white}
+.idx-shell #IDX-main.IDX-page-myaccount .mlm-button__info {background:#d6a52d;border-color:#d6a52d;color:#171717;border-radius:0}
+.idx-shell #IDX-main.IDX-page-myaccount .mlm-toggle-switch__slider--active {background:#765510}
+@media(max-width:520px){.idx-shell .sr-library a{font-size:13px}}
+.idx-shell .sr-search-bar a:focus-visible {outline:3px solid #fff;outline-offset:-5px}
+.idx-shell .sr-library a:focus-visible,header.nav .menu:focus-visible {outline:3px solid #a9760b;outline-offset:-4px}
+@media print {
+  header.nav,.mobile-actions,.idx-shell .sr-search-bar,.idx-shell .sr-library,
+  .idx-shell #IDX-main .sr-steps,.idx-shell #IDX-detailsTopNav,#review-links {display:none!important}
+  .idx-shell {padding:0!important}
+}
+@media screen and (max-width:760px) {
+  /* The site toolbar occupies 52px plus 14px padding, a border and the safe area.
+     IDX also pins its submit row to the bottom on phones. Keep both reachable. */
+  html:has(.idx-shell) {--sr-toolbar-height:calc(67px + env(safe-area-inset-bottom));scroll-padding-bottom:calc(90px + env(safe-area-inset-bottom));scroll-padding-top:110px}
+  html:has(.idx-shell #IDX-action-buttons) {scroll-padding-bottom:calc(82px + var(--sr-toolbar-height))}
+  .idx-shell #IDX-main:is(.IDX-page-address,.IDX-page-listingid) #IDX-searchForm #IDX-action-buttons {bottom:var(--sr-toolbar-height)}
+  body:has(.idx-shell #IDX-action-buttons) {padding-bottom:calc(82px + var(--sr-toolbar-height))}
+  .idx-shell {padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+}
+@media screen and (max-width:640px) {
+  .idx-shell #IDX-main.IDX-page-advanced #IDX-searchForm #IDX-action-buttons {bottom:var(--sr-toolbar-height)}
+}
+/* Native results keep IDX links, favorites, disclosures, map and pagination. */
+.idx-shell #IDX-main.IDX-category-results .idx-results__content .idx-results__listing {
+  padding-bottom:0;align-self:stretch;min-width:0
+}
+.idx-shell #IDX-main.IDX-category-results .idx-results__listing .idx-listing-card {
+  position:relative;display:flex;flex-direction:column;height:100%;background:#fff;
+  border:1px solid #ded9ce;box-sizing:border-box;overflow:hidden;box-shadow:0 5px 15px #241e110a
+}
+.idx-shell #IDX-main.IDX-category-results .idx-listing-card__link {
+  position:static;order:-1;display:block;aspect-ratio:1.65;width:100%;height:auto;background:#eae6dc
+}
+.idx-shell #IDX-main.IDX-category-results .idx-listing-card__link::after {
+  content:"";position:absolute;inset:0;background:none;z-index:1
+}
+.idx-shell #IDX-main.IDX-category-results .idx-listing-card__image {
+  position:static;display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:1.65
+}
+.idx-shell #IDX-main.IDX-category-results .idx-listing-card__image-overlay {display:none}
+.idx-shell #IDX-main.IDX-category-results .idx-listing-card__content {
+  align-self:stretch;color:#191817;text-shadow:none;padding:16px 18px 19px;font:14px/1.5 Arial;text-align:left
+}
+.idx-shell #IDX-main.IDX-category-results .idx-listing-card__content::after {
+  content:"View listing details →";color:#74520b;font:bold 11px/1.5 Arial;letter-spacing:.09em;text-transform:uppercase;margin-top:12px
+}
+.idx-shell #IDX-main.IDX-category-results .idx-listing-card__price {color:#161513;font:800 23px/1.35 Arial}
+.idx-shell #IDX-main.IDX-category-results .idx-listing-card__address {color:#181715;font:700 15px/1.4 Arial;margin-top:9px;white-space:normal}
+.idx-shell #IDX-main.IDX-category-results .idx-listing-card__actions {position:absolute;top:10px;right:10px;z-index:4}
+.idx-shell #IDX-main.IDX-category-results .idx-listing-card:focus-within {outline:3px solid #896009;outline-offset:-3px}
+/* Detail layout uses the native gallery, disclosures, contact form and controls. */
+.idx-shell:has(.IDX-category-details) {background:#f5f2eb}
+.idx-shell #IDX-main.IDX-category-details {max-width:1240px;margin:auto}
+.idx-shell #IDX-main #IDX-detailsHeader {position:static;background:transparent;padding:0 0 18px;text-align:left;text-transform:none}
+.idx-shell #IDX-main #IDX-detailsAddressStreet {font:800 clamp(25px,3vw,40px)/1.15 Arial,sans-serif;letter-spacing:-.025em;text-transform:none;color:#171717}
+.idx-shell #IDX-main #IDX-detailsAddressRegion {font:16px/1.6 Arial;color:#46433c;margin-top:7px}
+.idx-shell #IDX-main #IDX-detailsTopNav {position:static;background:#171717;padding:10px 12px}
+.idx-shell #IDX-main #IDX-detailsTopNav a {color:white}
+.idx-shell #IDX-main #IDX-detailsHeaderActions a {background:#fff;border:1px solid #968971;color:#231f17;border-radius:0;font:bold 13px/1.35 Arial;padding:12px}
+.idx-shell #IDX-main #IDX-detailsHeaderActions a:hover {background:#f6e7bd}
+.idx-shell #IDX-main .sr-facts {display:flex;flex-wrap:wrap;gap:1px;background:#ded9ce;border:1px solid #ded9ce;margin:0 0 24px}
+.idx-shell #IDX-main .sr-facts>div {display:flex;flex-direction:column-reverse;justify-content:center;flex:1 1 120px;background:white;padding:15px 18px}
+.idx-shell #IDX-main .sr-facts dt {font:bold 11px/1.5 Arial;text-transform:uppercase;letter-spacing:.08em;color:#60584b}
+.idx-shell #IDX-main .sr-facts dd {margin:0 0 4px;font:800 21px/1.3 Arial;color:#181715}
+.idx-shell #IDX-main #IDX-detailsContact {background:#fff;border:1px solid #ded9ce;border-top:3px solid #d6a52d;padding:18px;box-sizing:border-box}
+.idx-shell #IDX-main #IDX-detailsFields .IDX-panel-heading {background:white;border-bottom:1px solid #ded9ce}
+.idx-shell #IDX-main #IDX-detailsFields .IDX-panel-heading a {color:#211e19;font-weight:700}
+.idx-shell #IDX-main.IDX-category-results .idx-listing-card__actions {width:auto}
+.idx-shell #IDX-main.IDX-category-results .idx-listing-card__content {pointer-events:none}
+.idx-shell #IDX-main.IDX-category-results .idx-listing-card__content a {pointer-events:auto}
+.idx-shell #IDX-main.IDX-category-results .idx-listing-card__status {color:#664b16;text-shadow:none}
+.idx-shell #IDX-main.IDX-category-results .idx-listing-card__link:focus-visible {outline:3px solid #946909;outline-offset:-4px}
+@media(max-width:600px){
+  .idx-shell #IDX-main .sr-facts>div {flex-basis:30%;padding:12px}
+  .idx-shell #IDX-main #IDX-detailsTopNav {padding:4px}
+}
+</style>
+<style>.IDX-registrationModal.sr-signup {
+  position:fixed!important;top:50%!important;left:50%!important;transform:translate(-50%,-50%);
+  box-sizing:border-box;width:min(510px,calc(100vw - 28px))!important;height:auto!important;
+  max-height:calc(100dvh - 30px);overflow:auto;padding:0;border:0;border-radius:6px;
+  box-shadow:0 22px 75px #0005;background:#fff;color:#191916;font:16px/1.5 Arial,sans-serif
+}
+.IDX-registrationModal.sr-signup .ui-dialog-titlebar {
+  position:relative;background:#f8f5ee;border:0;border-top:4px solid #c49532;border-radius:0;
+  padding:26px 48px 19px 30px;text-align:left
+}
+.IDX-registrationModal.sr-signup .ui-dialog-titlebar::before {
+  content:"STIMPSON REALTY";display:block;color:#765515;font:800 10px/1.6 Arial,sans-serif;letter-spacing:.22em;margin-bottom:9px
+}
+.IDX-registrationModal.sr-signup .ui-dialog-title {
+  display:block;float:none;white-space:normal;width:auto;margin:0;color:#181815;text-transform:none;
+  font:700 clamp(24px,4vw,30px)/1.16 Arial,sans-serif;letter-spacing:-.035em
+}
+.IDX-registrationModal.sr-signup .ui-dialog-titlebar-close {
+  position:absolute;top:7px;right:6px;margin:0;padding:0;width:42px;height:42px;
+  display:grid;place-items:center;filter:none;color:#27251f;background:none;border:0;opacity:1;cursor:pointer;text-decoration:none
+}
+.IDX-registrationModal.sr-signup .ui-dialog-titlebar-close span {position:absolute;clip-path:inset(50%)}
+.IDX-registrationModal.sr-signup .ui-dialog-titlebar-close::after {content:"×";font:25px Arial}
+.IDX-registrationModal.sr-signup #IDX-registration {
+  padding:20px 30px 24px;box-sizing:border-box;height:auto!important;min-height:0!important;max-height:none!important;
+  background:white;color:#28251f;font:15px/1.55 Arial,sans-serif;overflow:visible
+}
+.sr-signup #IDX-registrationMessage {margin:0 0 20px;color:#46433d;text-align:left;font:16px/1.55 Arial,sans-serif}
+.sr-signup #IDX-signupForm .IDX-customRegistrationFields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.sr-signup #IDX-signupForm .IDX-customRegistrationFields>* {grid-column:1/-1;float:none;width:auto;min-width:0;margin:0;padding:0}
+.sr-signup #IDX-signupForm .IDX-customRegistrationFields :is(#IDX-firstName-group,#IDX-lastName-group){grid-column:auto}
+.sr-signup #IDX-signupForm label {display:block;color:#24231f;font:700 13px/1.4 Arial,sans-serif;letter-spacing:0;text-transform:none;text-align:left}
+.sr-signup #IDX-signupForm #IDX-phone-group label:not(:has(.IDX-required))::after {content:" (optional)";font-weight:400;color:#605d56}
+.sr-signup #IDX-signupForm .IDX-controls input:not([type=hidden],[type=checkbox],[type=radio]) {
+  box-sizing:border-box;width:100%;height:44px;border:1px solid #aaa59b;border-radius:3px;padding:9px;margin:5px 0 0;background:white;color:#141414;font:16px Arial
+}
+.sr-signup #IDX-registration :focus-visible {outline:2px solid #8b6209;outline-offset:2px}
+.sr-signup #IDX-registration .IDX-googleRecaptchaPolicy {font:11px/1.5 Arial;color:#615e57;margin:16px 0;text-align:center}
+.sr-signup #IDX-registration a {color:#694b0a;text-decoration:underline;text-underline-offset:3px}
+.sr-signup #IDX-registration #IDX-signupForm #IDX-submitBtn {
+  display:block;width:100%;padding:14px 12px;background:#d6a52d;border:1px solid #d6a52d;border-radius:3px;color:#161510;
+  font:700 16px/1.35 Arial;letter-spacing:0;text-transform:none;cursor:pointer
+}
+.sr-signup #IDX-registration #IDX-signupForm #IDX-submitBtn:hover {background:#171717;color:white;border-color:#171717}
+.sr-signup #IDX-registration p:has(#IDX-toggleLogIn) {text-align:center;margin:16px 0 0;font-size:14px}
+.sr-signup #IDX-registration #IDX-toggleLogIn {float:none;font-weight:bold}
+@media(max-width:460px){
+  .IDX-registrationModal.sr-signup #IDX-registration {padding:17px 19px}
+  .IDX-registrationModal.sr-signup .ui-dialog-titlebar {padding:20px 40px 16px 19px}
+  .sr-signup #IDX-signupForm .IDX-customRegistrationFields {grid-template-columns:minmax(0,1fr);gap:12px}
+}
+</style>
 </head><body>
 <header class="nav"><a class="brand" href="https://stimpsonrealty.com/index.html"><img alt="Stimpson Realty" decoding="async" src="https://stimpsonrealty.com/assets/logo-72197d08.png"/></a><button aria-label="Menu" class="menu">☰</button><nav><a href="https://stimpsonrealty.com/index.html">Home</a><a href="https://stimpsonrealty.com/buy.html">Buy</a><a href="https://stimpsonrealty.com/sell.html">Sell</a><a href="https://stimpsonrealty.com/homes.html">Search Homes</a><a href="https://stimpsonrealty.com/financing.html">Financing</a><a href="https://stimpsonrealty.com/resources.html">Resources</a><a href="https://stimpsonrealty.com/about.html">About</a><a href="https://stimpsonrealty.com/reviews.html">Reviews</a><a class="gold-link" href="https://stimpsonrealty.com/contact.html">Let's Talk</a></nav></header>
 <main class="idx-shell">
@@ -202,5 +448,470 @@ html:root{--idx-primary-color:#8a6410;--idx-button-color:#111;--idx-button-text-
 <div id="idxStop"></div>
 </main>
 <footer><div class="footer-main"><img alt="Stimpson Realty" class="footer-logo" src="https://stimpsonrealty.com/assets/logo-72197d08.png"/><div><strong>Stimpson Realty</strong><br/>2002 Jennie Lee Dr, Idaho Falls, ID 83404<br/><a href="tel:+17047753208">704-775-3208</a><br/><a href="mailto:stimpsonventures@gmail.com">stimpsonventures@gmail.com</a></div><div><strong>Brokerage Affiliation</strong><br/><span class="silvercreek-logo-panel"><img src="https://stimpsonrealty.com/assets/silvercreek-realty-group.webp" alt="Silvercreek Realty Group" loading="lazy"/></span><span class="silvercreek-name">Silvercreek Realty Group</span></div></div><div class="broker">Stimpson Realty · Rooted in Relationships · Silvercreek Realty Group</div><div class="legal">© 2026 Stimpson Realty. Equal Housing Opportunity.</div><div class="sr-privacy-link" style="margin-top:8px;font-size:11px"><a href="https://stimpsonrealty.com/privacy.html" style="color:#d6a52d">Privacy Policy</a></div></footer><div class="mobile-actions"><a href="https://stimpsonrealty.com/homes.html">⌕<span>Search Homes</span></a><a href="https://stimpsonrealty.com/sell.html#valuation">◇<span>Home Value</span></a><a href="https://stimpsonrealty.com/contact.html">✦<span>Contact</span></a></div>
-<script>document.querySelectorAll('.menu').forEach(m=>m.addEventListener('click',()=>m.parentElement.querySelector('nav').classList.toggle('open')));</script>
+<script>document.querySelectorAll('.menu').forEach(m=>{
+  const nav=m.parentElement.querySelector('nav');
+  if(!nav)return;
+  nav.id=nav.id||'sr-site-navigation';
+  m.setAttribute('aria-controls',nav.id);
+  const show=open=>{
+    nav.classList.toggle('open',open);
+    m.setAttribute('aria-expanded',String(open));
+  };
+  show(false);
+  m.addEventListener('click',()=>show(!nav.classList.contains('open')));
+  m.parentElement.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&nav.classList.contains('open')){show(false);m.focus();}
+  });
+});</script>
+<script>(() => {
+  const root = document.querySelector('.idx-shell #IDX-main');
+  if (!root || root.dataset.srReady) return;
+  root.dataset.srReady = 'true';
+  const find = selector => root.querySelector(selector);
+  function heading(kicker, title, description) {
+    const box = document.createElement('div');
+    box.className = 'sr-heading';
+    for (const [tag, text] of [['small',kicker],['h2',title],['p',description]]) {
+      if (!text) continue;
+      const item = document.createElement(tag);
+      item.textContent = text;
+      box.append(item);
+    }
+    return box;
+  }
+  if (root.matches('.IDX-category-details')) {
+    // IDX supplies these URLs only when there is a search context.
+    const steps = document.createElement('nav');
+    steps.className = 'sr-steps';
+    steps.setAttribute('aria-label', 'Listings in this search');
+    for (const [side, label] of [['Prev','← Previous listing'], ['Next','Next listing →']]) {
+      const original = find('#IDX-detailsTopNav' + side);
+      if (!original?.getAttribute('href') || original.href === location.href || original.matches('[aria-disabled=true]')) continue;
+      const link = document.createElement('a');
+      link.href = original.href;
+      link.textContent = label;
+      link.className = 'sr-' + side;
+      steps.append(link);
+      original.classList.add('sr-has-step');
+    }
+    const header = find('#IDX-detailsHeader');
+    if (header) {
+      if (steps.childElementCount) header.before(steps);
+      const id = find('.IDX-field-listingID .IDX-text')?.textContent.trim();
+      const label = document.createElement('div');
+      label.className = 'sr-detail-label';
+      label.textContent = id ? 'Property details / MLS #' + id : 'Property details';
+      header.prepend(label);
+      // Use only facts supplied for this listing. Keep the MLS panels intact.
+      const facts = document.createElement('dl');
+      facts.className = 'sr-facts';
+      for (const [key,title] of [['bedrooms','Bedrooms'],['totalBaths','Bathrooms'],['sqFt','Square feet'],
+        ['acres','Acres'],['yearBuilt','Year built'],['propStatus','Status']]) {
+        const value = find('#IDX-detailsBasicInfo .IDX-field-'+key+' .IDX-text')?.textContent.trim();
+        if (!value) continue;
+        const pair=document.createElement('div'),term=document.createElement('dt'),amount=document.createElement('dd');
+        term.textContent=title;
+        amount.textContent=value;
+        pair.append(term,amount);
+        facts.append(pair);
+      }
+      if (facts.children.length) header.after(facts);
+    } else {
+      root.querySelectorAll('.sr-has-step').forEach(el => el.classList.remove('sr-has-step'));
+    }
+    return;
+  }
+  if (!root.matches('.IDX-category-search,.IDX-category-map,.IDX-category-results,.IDX-category-user') &&
+      !location.pathname.startsWith('/idx/results/')) return;
+  const bar = document.createElement('nav');
+  bar.className = 'sr-search-bar';
+  bar.setAttribute('aria-label','Property searches and saved items');
+  for (const [label,path,active] of [
+    ['Advanced Search','search/advanced','.IDX-page-advanced'],
+    ['Listing ID','search/listingid','.IDX-page-listingid'],
+    ['Address','search/address','.IDX-page-address'],
+    ['Map Search','map/mapsearch','.IDX-page-mapsearch'],
+    ['Saved','myaccount','.IDX-category-user']
+  ]) {
+    const link = document.createElement('a');
+    link.href = 'https://search.stimpsonrealty.com/idx/' + path;
+    link.textContent = label;
+    if (root.matches(active)) link.setAttribute('aria-current','page');
+    bar.append(link);
+  }
+  root.before(bar);
+  if (root.matches('.IDX-category-results')) {
+    // Use IDX's own switch so its map controls, markers and resizing stay in sync.
+    const startWithListings=()=>{
+      const toggle=find('#idx-results-map-toggle');
+      if (toggle?.offsetWidth && toggle.textContent.trim().toLowerCase()==='hide map' &&
+          !find('#idx-results-content')?.classList.contains('idx-map--toggle') &&
+          window.performance?.getEntriesByType('navigation')[0]?.type!=='back_forward') toggle.click();
+    };
+    if(document.readyState==='complete')startWithListings();
+    else window.addEventListener('load',startWithListings,{once:true});
+  }
+  if (root.matches('.IDX-page-myaccount')) {
+    const tabs = document.createElement('nav');
+    tabs.className = 'sr-library';
+    tabs.setAttribute('aria-label','Saved items');
+    for (const [title,hash] of [['Saved properties','#/saved-properties'],['Saved searches','#/saved-searches']]) {
+      const link = document.createElement('a');
+      link.href = hash;
+      link.textContent = title;
+      link.addEventListener('click',event=>{
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        const native = find('a.mlm-bar__link[href="'+hash+'"]') || find('.mlm-navbar a[href="'+hash+'"]');
+        if (!native) return;
+        event.preventDefault();
+        native.click();
+      });
+      tabs.append(link);
+    }
+    bar.after(tabs);
+    const selectTab = () => {
+      const hash = location.hash === '#/searches' ? '#/saved-searches' : location.hash;
+      for (const link of tabs.children) {
+        if (hash === link.hash) link.setAttribute('aria-current','page');
+        else link.removeAttribute('aria-current');
+      }
+    };
+    selectTab();
+    window.addEventListener('hashchange',selectTab);
+    window.addEventListener('popstate',selectTab);
+    // Only correct a Listing ID editor when the saved criteria prove a different mode.
+    const fixEditors = () => {
+      selectTab();
+      for (const menu of root.querySelectorAll('.mlm-nav')) {
+        const edit = menu.querySelector('a[href*="/idx/search/"][href*="edit=true"]');
+        const results = menu.querySelector('a[href*="/idx/results/listings?"]');
+        if (!edit || !results) continue;
+        const target = new URL(edit.href);
+        const criteria = new URL(results.href).searchParams;
+        if (target.origin !== location.origin || target.searchParams.get('edit') !== 'true' ||
+            !target.searchParams.has('ssid') || criteria.has('csv_listingID') || criteria.has('listingID')) continue;
+        if (target.pathname === '/idx/search/listingid') {
+          if (criteria.has('aw_address')) target.pathname = '/idx/search/address';
+          else if (['pt','ccz','lp','hp','bd','tb','amin_yearBuilt'].some(key=>criteria.has(key))) {
+            target.pathname = '/idx/search/advanced';
+          } else continue;
+        }
+        // Saved-search edit responses can omit array values. Carry only these
+        // public, non-identifying filters from the corresponding results URL.
+        if (target.pathname === '/idx/search/advanced') {
+          const unbounded = ['lp','hp'].filter(key=>!criteria.get(key));
+          if (unbounded.length) target.searchParams.set('srUnbounded',unbounded.join(','));
+          else target.searchParams.delete('srUnbounded');
+          for (const key of ['amin_yearBuilt','a_basement','a_garageNumStallsType']) {
+            const values = [...criteria].filter(([k])=>k.replace(/\[\d*\]$/,'')===key).map(([,v])=>v);
+            const name = key === 'amin_yearBuilt' ? key : key+'[]';
+            if (!values.length) continue;
+            target.searchParams.delete(name);
+            for (const value of values) target.searchParams.append(name,value);
+          }
+        }
+        if (edit.href !== target.href) edit.href = target.href;
+      }
+    };
+    fixEditors();
+    new MutationObserver(fixEditors).observe(root,{subtree:true,childList:true,attributes:true,attributeFilter:['href']});
+  }
+  root.querySelectorAll('.IDX-searchNavItem:is(.IDX-nav-advanced,.IDX-nav-listingid,.IDX-nav-address,.IDX-nav-mapsearch)')
+    .forEach(item => item.classList.add('sr-omit'));
+  const oldBar = find('.IDX-precision-navbar');
+  if (oldBar?.querySelector('.sr-omit') &&
+      [...oldBar.querySelectorAll('a,button,input,select')].every(el => el.closest('.sr-omit'))) {
+    oldBar.classList.add('sr-omit');
+  }
+  const form = find('#IDX-searchForm');
+  if (!form) return;
+  // IDX can leave a hidden "y" after a refinement chip disappears. Only
+  // clear choices we saw selected, preserving untouched legacy search values.
+  const refinements = find('#IDX-searchRefinement');
+  if (refinements) {
+    const seen = new Set();
+    const syncRefinements = () => {
+      for (const {value,selected} of refinements.options) {
+        if (!['amin_photocount','wvt','woh','wvoh','fl'].includes(value)) continue;
+        if (selected) seen.add(value);
+        else if (seen.has(value)) {
+          const input = form.querySelector('input[name="'+value+'"]');
+          if (input) input.value = '';
+        }
+      }
+    };
+    syncRefinements();
+    refinements.addEventListener('change',syncRefinements);
+    const bind = () => {
+      syncRefinements();
+      if (window.idx?.fn?.on) window.idx(refinements).on('change.srRefinements',syncRefinements);
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',bind,{once:true});
+    else bind();
+    form.addEventListener('click',syncRefinements,true);
+    form.addEventListener('submit',syncRefinements,true);
+  }
+  if (root.matches('.IDX-page-advanced')) {
+    form.prepend(heading('Property search','Search Properties'));
+    installResidentialFields(form);
+    return;
+  }
+  const address = root.matches('.IDX-page-address');
+  if (!address && !root.matches('.IDX-page-listingid')) return;
+  const note = document.createElement('aside');
+  note.className = 'sr-search-note';
+  form.prepend(address
+    ? heading('Find a particular property','Search by address.','Start with the street number and name.')
+    : heading('Search by MLS number','Know the MLS number?','Enter one or more MLS listing numbers.'));
+  note.append(address
+    ? heading('Address lookup','Spotted a home for sale?','Enter the house number and street name from the sign or listing. Add the city or ZIP code to narrow your search.')
+    : heading('Quick lookup','Found an MLS number somewhere else?','Paste a number from a yard sign, listing flyer or property link. Separate multiple numbers with commas or spaces.'));
+  form.after(note);
+  if (address) {
+    const streetLabel = find('label[for="IDX-address"]');
+    if (streetLabel && streetLabel.textContent.trim() === 'Location') streetLabel.textContent = 'Street address';
+    // Avoid a hidden Residential restriction. Keep existing refinements visible on modified searches.
+    const type = find('#IDX-pt');
+    const extras = find('#IDX-searchRefinement');
+    const fresh = !new URLSearchParams(location.search).has('modifySearch') &&
+      !new URLSearchParams(location.search).has('pt') && !find('#IDX-modifySearchData')?.textContent.trim();
+    if (type && (fresh || !type.value) && extras && !extras.selectedOptions.length &&
+        !find('input:is([name=amin_photocount],[name=wvt],[name=woh],[name=wvoh],[name=fl]):not([value=""])')) {
+      type.value = '';
+      if (type.selectedIndex >= 0) {
+        for (const option of type.options) option.defaultSelected = option.value === '';
+        find('#IDX-pt-group')?.classList.add('sr-omit');
+        find('#IDX-searchRefinement-group')?.classList.add('sr-omit');
+      }
+    }
+    return;
+  }
+  const input = find('#IDX-listingID');
+  const add = find('#IDX-addListingID');
+  const selected = find('#selected-listingIDs');
+  if (!input || !add || !selected) return;
+  const normalize = () => {
+    const existing = new Set(selected.value.split(',').filter(Boolean));
+    const ids = [...new Set(input.value.trim().split(/[,\s]+/).filter(Boolean))]
+      .filter(id => !existing.has(id));
+    const message = ids.some(id => !/^[a-z0-9-]+$/i.test(id)) ? 'Check the listing numbers.' :
+      existing.size + ids.length > 25 ? 'Enter up to 25 listing numbers.' :
+      !existing.size && !ids.length ? 'Enter a listing number.' : '';
+    input.setCustomValidity(message);
+    if (message) { input.reportValidity(); return false; }
+    input.value = ids.join(',');
+    return true;
+  };
+  input.addEventListener('input',()=>input.setCustomValidity(''));
+  input.addEventListener('paste',event=>{
+    const text = event.clipboardData.getData('text');
+    if (!/[\r\n\t]/.test(text)) return;
+    event.preventDefault();
+    input.setRangeText(text.replace(/\s+/g,','),input.selectionStart,input.selectionEnd,'end');
+    input.setCustomValidity('');
+  });
+  form.addEventListener('click',event=>{
+    if (!event.target.closest('#IDX-addListingID,#IDX-formSubmit')) return;
+    if (!normalize()) { event.preventDefault(); event.stopImmediatePropagation(); }
+  },true);
+  input.addEventListener('keydown',event=>{
+    if (event.key !== 'Enter' || event.isComposing) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    find('#IDX-formSubmit')?.click();
+  },true);
+
+  function installResidentialFields(form) {
+    const type = find('#IDX-pt');
+    const advanced = find('#IDX-advancedSearchFields');
+    if (!type || !advanced || find('#IDX-idxID')?.value !== 'b370') return;
+    const read = id => {
+      try { return JSON.parse(find(id)?.textContent || '{}').queryArray || {}; }
+      catch { return {}; }
+    };
+    const prior = {...read('#IDX-pageSettings'), ...read('#IDX-modifySearchData')};
+    const params = new URLSearchParams(location.search);
+    // IDX applies fresh-search defaults even when a saved query had no price bounds.
+    // Only clear limits explicitly absent from that search. Never alter fresh defaults.
+    const original = read('#IDX-modifySearchData');
+    const unbounded = params.get('edit') === 'true'
+      ? (params.get('srUnbounded') || '').split(',')
+      : params.get('modifySearch') === 'true' && Object.keys(original).length
+        ? ['lp','hp'].filter(key=>!original[key]) : [];
+    const restorePrices = () => {
+      for (const key of ['lp','hp']) {
+        if (!unbounded.includes(key)) continue;
+        const select = find('#IDX-'+key);
+        if (!select) continue;
+        select.value = '';
+        if (window.idx?.fn?.select2) window.idx(select).trigger('change');
+        else select.dispatchEvent(new Event('change',{bubbles:true}));
+      }
+    };
+    if (window.idx?.fn?.ready) window.idx(restorePrices);
+    else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',restorePrices,{once:true});
+    else restorePrices();
+    const nativeHeading = find('.IDX-advanced-fields__header');
+    if (nativeHeading) {
+      const toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.className = 'sr-more';
+      toggle.setAttribute('aria-controls',advanced.id);
+      const expand = open => {
+        toggle.setAttribute('aria-expanded',String(open));
+        toggle.textContent = (open ? '−' : '+') + ' Advanced settings';
+        advanced.classList.toggle('sr-omit',!open);
+      };
+      toggle.onclick = () => expand(toggle.getAttribute('aria-expanded') !== 'true');
+      nativeHeading.before(toggle);
+      expand(params.has('modifySearch') || params.has('edit') ||
+        [...params.keys(),...Object.keys(original)].some(key=>!['page','stp','srReview'].includes(key)));
+      form.addEventListener('invalid',event=>{ if (advanced.contains(event.target)) expand(true); },true);
+    }
+    const group = document.createElement('div');
+    group.className = 'sr-residential';
+    (find('.sr-more') || advanced).before(group);
+    const definitions = [
+      ['Year built (minimum)','amin_yearBuilt',null],
+      ['Basement','a_basement',['Finished','Unfinished','Full','Partial','None']],
+      ['Garage / shop','a_garageNumStallsType',['1 Stall','2 Stalls','3 Stalls','4 Stalls','Attached','Detached','Shop','None']]
+    ];
+    const controls = definitions.map(([title,key,options]) => {
+      const name = key + (options ? '[]' : '');
+      const supplied = [...params].filter(([k])=>k.replace(/\[\d*\]$/,'')===key).map(([,v])=>v);
+      const stored = prior[key] ?? prior[name] ?? [];
+      const values = (supplied.length ? supplied : typeof stored === 'object' ? Object.values(stored) : [stored]).map(String).filter(Boolean);
+      const field = document.createElement('div');
+      const label = document.createElement('label');
+      label.textContent = title;
+      label.id = 'sr-label-' + key;
+      field.append(label);
+      if (!options) {
+        const year = document.createElement('input');
+        Object.assign(year,{type:'number',name,id:'sr-year',min:'1000',max:'9999',placeholder:'Any year',defaultValue:values[0] || ''});
+        label.htmlFor = year.id;
+        field.append(year);
+      } else {
+        const picker = document.createElement('details');
+        const summary = document.createElement('summary');
+        const list = document.createElement('div');
+        list.setAttribute('role','group');
+        list.setAttribute('aria-labelledby',label.id);
+        summary.id = 'sr-choice-' + key;
+        summary.setAttribute('aria-labelledby',label.id+' '+summary.id);
+        picker.append(summary,list);
+        for (const choice of new Set([...options,...values])) {
+          const row = document.createElement('label');
+          const box = document.createElement('input');
+          Object.assign(box,{type:'checkbox',name,value:choice,defaultChecked:values.includes(choice)});
+          row.append(box,document.createTextNode(choice));
+          list.append(row);
+        }
+        const update = () => {
+          const chosen = [...list.querySelectorAll(':checked')].map(el => el.value);
+          summary.textContent = chosen.join(', ') || 'Any';
+          summary.title = summary.textContent;
+        };
+        list.addEventListener('change',update);
+        form.addEventListener('reset',()=>queueMicrotask(update));
+        update();
+        field.append(picker);
+      }
+      group.append(field);
+      return {field,name,key};
+    });
+    function sync() {
+      for (const {field,name,key} of controls) {
+        const native = [...form.querySelectorAll('[name="'+name+'"],[name="'+key+'"]')].some(el=>!group.contains(el));
+        const hidden = type.value !== '1' || native;
+        if (field.hidden !== hidden) field.hidden = hidden;
+        for (const el of field.querySelectorAll('input')) {
+          if (hidden) el.removeAttribute('name');
+          else el.name = name;
+          el.disabled = hidden;
+        }
+      }
+      group.hidden = controls.every(({field})=>field.hidden);
+    }
+    sync();
+    type.addEventListener('change',sync);
+    form.addEventListener('reset',()=>queueMicrotask(sync));
+    window.addEventListener('pageshow',sync);
+    // Select2 can change the selected type through jQuery without a DOM change event.
+    const observer = new MutationObserver(sync);
+    observer.observe(advanced,{childList:true,subtree:true});
+    // Keep the MLS values intact when polishing labels in dynamically loaded fields.
+    const polish = () => {
+      for (const el of advanced.querySelectorAll('label,option,.IDX-title--PL,.select2-selection__choice')) {
+        for (const node of el.childNodes) {
+          if (node.nodeType !== 3) continue;
+          const text = node.data.replace(/Above Grade SqFt/gi,'Above-Grade Sq. Ft.').replace(/Aw Johnson59el/gi,'A. W. Johnson 59EL');
+          if (text !== node.data) {
+            if (el.tagName === 'OPTION' && !el.hasAttribute('value')) el.value = el.textContent;
+            node.data = text;
+          }
+        }
+      }
+    };
+    polish();
+    new MutationObserver(polish).observe(advanced,{childList:true,subtree:true});
+    observer.observe(type.closest('#IDX-pt-group') || type,{childList:true,subtree:true});
+    document.addEventListener('click',event=>{
+      for (const picker of group.querySelectorAll('details[open]')) {
+        if (!picker.contains(event.target)) picker.open = false;
+      }
+    },true);
+    group.addEventListener('keydown',event=>{
+      if (event.key !== 'Escape') return;
+      const picker = event.target.closest('details[open]');
+      if (picker) { picker.open=false; picker.querySelector('summary').focus(); }
+    });
+    group.addEventListener('focusout',event=>{
+      const picker = event.target.closest('details[open]');
+      if (picker && !picker.contains(event.relatedTarget)) picker.open=false;
+    });
+  }
+})();
+</script>
+<script>(() => {
+  // Keep the IDX form, validation, consent text and login switch intact.
+  function refresh() {
+    for (const box of document.querySelectorAll('.IDX-registrationModal')) {
+      const signup=box.querySelector('#IDX-registration.IDX-registration-force #IDX-registrationSignup');
+      const message=box.querySelector('#IDX-registrationMessage');
+      const title=box.querySelector('.ui-dialog-title');
+      const visible=!!signup && !signup.hidden && getComputedStyle(signup).display!=='none';
+      box.classList.toggle('sr-signup',visible);
+      if (!visible || !message || !title) {
+        if(title?.textContent==='Keep exploring East Idaho')title.textContent='Log in';
+        if(message?.dataset.srIntro)message.hidden=true;
+        continue;
+      }
+      if(message.dataset.srIntro)message.hidden=false;
+      if (/^sign up!?$/i.test(title.textContent.trim())) title.textContent='Keep exploring East Idaho';
+      if (message.textContent.includes('You must register to view this page!') &&
+          !message.querySelector(':not(b,br)')) {
+        message.textContent='Create a free account to see the full listing, save your favorites and pick up your search anytime.';
+        message.dataset.srIntro='true';
+      }
+      const intro=signup.querySelector(':scope > p');
+      if (intro?.textContent.trim()==='To create an account, fill out the following form:') intro.hidden=true;
+      const submit=signup.querySelector('#IDX-signupForm button[type=submit]');
+      if (submit && /^sign up!?$/i.test(submit.textContent.trim())) submit.textContent='Create account and continue';
+      const login=signup.querySelector('#IDX-toggleLogIn');
+      if (login && !login.parentElement.querySelector('.sr-returning')) {
+        const label=document.createElement('span');
+        label.className='sr-returning';
+        label.textContent='Already have an account? ';
+        login.before(label);
+      }
+    }
+  }
+  refresh();
+  new MutationObserver(records=>{
+    if(records.some(r=>r.target.closest?.('.IDX-registrationModal') ||
+      [...r.addedNodes].some(n=>n.matches?.('.IDX-registrationModal') || n.querySelector?.('.IDX-registrationModal'))))refresh();
+  }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['style']});
+})();
+</script>
 </body></html>

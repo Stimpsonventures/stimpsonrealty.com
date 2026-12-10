@@ -77,8 +77,27 @@ html:root{--idx-primary-color:#8a6410;--idx-button-color:#111;--idx-button-text-
 </style>"""
 
 body = chrome.replace("@@IDX@@", '<main class="idx-shell">\n<div id="idxStart"></div>\n<div id="idxStop"></div>\n</main>')
-menu_js = "<script>document.querySelectorAll('.menu').forEach(m=>m.addEventListener('click',()=>m.parentElement.querySelector('nav').classList.toggle('open')));</script>"
+menu_js = """<script>document.querySelectorAll('.menu').forEach(m=>{
+  const nav=m.parentElement.querySelector('nav');
+  if(!nav)return;
+  nav.id=nav.id||'sr-site-navigation';
+  m.setAttribute('aria-controls',nav.id);
+  const show=open=>{
+    nav.classList.toggle('open',open);
+    m.setAttribute('aria-expanded',String(open));
+  };
+  show(false);
+  m.addEventListener('click',()=>show(!nav.classList.contains('open')));
+  m.parentElement.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&nav.classList.contains('open')){show(false);m.focus();}
+  });
+});</script>"""
 
+assets = ROOT / "tools"
+round_css = (assets / "idx-round10.css").read_text(encoding="utf-8")
+round_js = (assets / "idx-round10.js").read_text(encoding="utf-8")
+registration_css = (assets / "idx-registration.css").read_text(encoding="utf-8")
+registration_js = (assets / "idx-registration.js").read_text(encoding="utf-8")
 out = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>Property Search | Stimpson Realty</title>
@@ -86,9 +105,13 @@ out = f"""<!DOCTYPE html>
 <link rel="icon" type="image/png" href="{BASE}/assets/favicon.png"/>
 {styles}
 {idx_css}
+<style>{round_css}</style>
+<style>{registration_css}</style>
 </head><body>
 {body}
 {menu_js}
+<script>{round_js}</script>
+<script>{registration_js}</script>
 </body></html>
 """
 assert "base64," not in out and 'href="homes.html' not in out

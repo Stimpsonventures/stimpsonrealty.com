@@ -1,0 +1,40 @@
+(() => {
+  // Keep the IDX form, validation, consent text and login switch intact.
+  function refresh() {
+    for (const box of document.querySelectorAll('.IDX-registrationModal')) {
+      const signup=box.querySelector('#IDX-registration.IDX-registration-force #IDX-registrationSignup');
+      const message=box.querySelector('#IDX-registrationMessage');
+      const title=box.querySelector('.ui-dialog-title');
+      const visible=!!signup && !signup.hidden && getComputedStyle(signup).display!=='none';
+      box.classList.toggle('sr-signup',visible);
+      if (!visible || !message || !title) {
+        if(title?.textContent==='Keep exploring East Idaho')title.textContent='Log in';
+        if(message?.dataset.srIntro)message.hidden=true;
+        continue;
+      }
+      if(message.dataset.srIntro)message.hidden=false;
+      if (/^sign up!?$/i.test(title.textContent.trim())) title.textContent='Keep exploring East Idaho';
+      if (message.textContent.includes('You must register to view this page!') &&
+          !message.querySelector(':not(b,br)')) {
+        message.textContent='Create a free account to see the full listing, save your favorites and pick up your search anytime.';
+        message.dataset.srIntro='true';
+      }
+      const intro=signup.querySelector(':scope > p');
+      if (intro?.textContent.trim()==='To create an account, fill out the following form:') intro.hidden=true;
+      const submit=signup.querySelector('#IDX-signupForm button[type=submit]');
+      if (submit && /^sign up!?$/i.test(submit.textContent.trim())) submit.textContent='Create account and continue';
+      const login=signup.querySelector('#IDX-toggleLogIn');
+      if (login && !login.parentElement.querySelector('.sr-returning')) {
+        const label=document.createElement('span');
+        label.className='sr-returning';
+        label.textContent='Already have an account? ';
+        login.before(label);
+      }
+    }
+  }
+  refresh();
+  new MutationObserver(records=>{
+    if(records.some(r=>r.target.closest?.('.IDX-registrationModal') ||
+      [...r.addedNodes].some(n=>n.matches?.('.IDX-registrationModal') || n.querySelector?.('.IDX-registrationModal'))))refresh();
+  }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['style']});
+})();
