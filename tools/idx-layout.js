@@ -82,13 +82,25 @@
     }
     arrange();new MutationObserver(arrange).observe(lower,{childList:true,subtree:true});
     // Select2 owns dynamic price suggestions. Clear the example limits only on a new search.
-    if(!location.search && !q('#IDX-modifySearchData')?.textContent.trim() && performance.getEntriesByType('navigation')[0]?.type==='navigate'){
+    if(!location.search && performance.getEntriesByType('navigation')[0]?.type!=='back_forward'){
       for(const id of ['lp','hp']){
         const input=q('#IDX-'+id);
         if(!input||!['200000','800000'].includes(input.value))continue;
         input.value='';if(window.idx?.fn?.select2)window.idx(input).trigger('change');else input.dispatchEvent(new Event('change',{bubbles:true}));
       }
     }
+    const hints={ccz:'City, county or ZIP',lp:'Min',hp:'Max',sqft:'Any size'};
+    function placeholders(){
+      for(const [id,hint] of Object.entries(hints)){
+        const parent=q(id==='ccz'?'#IDX-ccz-group':'#IDX-'+id)?.parentElement;
+        if(!parent)continue;
+        const empty=q('.select2-selection__placeholder',parent);
+        if(empty&&empty.textContent!==hint)empty.textContent=hint;
+        const input=q('.select2-search__field',parent);
+        if(input&&input.placeholder&&input.placeholder!==hint)input.placeholder=hint;
+      }
+    }
+    placeholders();new MutationObserver(placeholders).observe(core,{childList:true,subtree:true});
     core.classList.add('r-core');
   }
   const clean=k=>k.replace(/\[\d*\]$/,'');
@@ -117,6 +129,9 @@
     }
     if(map)actions.append(mapBtn);
     host.prepend(top);content.before(chips);content.prepend(panel);
+    for(const node of all('.IDX-topAction,.IDX-top-action__group--no-refinement',host)){
+      if(node.parentElement===host)actions.append(node);
+    }
     const more=link('r-edit','All search options →',q('.IDX-modifySearch')?.href||'/idx/search/advanced');
     panel.append(more);
     const count=q('.idx-results__total'),toolbar=el('div','r-toolbar');
@@ -253,6 +268,12 @@
       for(const n of region?.querySelectorAll('.IDX-detailsAddress__divider,.IDX-detailsAddress__divider ~ span')||[])n.classList.add('r-duplicate');
     }
     const status=fact('propStatus');
+    const gallery=q('#IDX-detailsSlidesActions .IDX-inline-buttons');
+    const tools=q('.IDX-inline-buttons',actions);
+    if(gallery&&tools){
+      tools.classList.add('r-gallery-tools');
+      gallery.append(tools);
+    }
     if(status&&region)region.append(document.createTextNode('  ·  '+status+' Listing'));
     const contact=q('#IDX-detailsContact'),form=q('#IDX-detailscontactContactForm');
     const street=text('#IDX-detailsAddressStreet');
@@ -319,8 +340,30 @@
     const tabs=q('.sr-library',shell);
     if(!tabs)return;
     const title=heading('My account','Saved Properties');tabs.after(title);
+    const utility=el('nav','r-account-tools');title.append(utility);
+    const browse=link('r-browse','Browse listings','/idx/map/mapsearch');
+    title.append(browse);
+    let initialized=false;
     const update=()=>{
+      const native=q('.mlm-navbar a[href="#/saved-properties"]');
+      if(native&&!initialized){
+        initialized=true;
+        if(!location.hash||location.hash==='#/')native.click();
+      }
+      if(!utility.children.length&&q('.mlm-navbar a[href*="logout"]')){
+        for(const [label,selector] of [['Account settings','.mlm-navbar a[href="#/settings"]'],['Sign out','.mlm-navbar a[href*="logout"]']]){
+          const original=q(selector);if(!original)continue;
+          const a=link('',label,original.href);
+          if(label==='Account settings')a.onclick=e=>{e.preventDefault();q(selector)?.click()};
+          utility.append(a);
+        }
+      }
+      const library=/^#\/(saved-properties|saved-searches|searches)\/?$/.test(location.hash);
+      root.classList.toggle('r-library-view',library&&utility.children.length>0);
+      title.hidden=!library;
       const searches=/searches/.test(location.hash);
+      browse.textContent=searches?'New search':'Browse listings';
+      browse.href=searches?'/idx/search/advanced':'/idx/map/mapsearch';
       const value=searches?'Saved Searches':'Saved Properties';
       if(q('h2',title).textContent!==value)q('h2',title).textContent=value;
       for(const a of tabs.children){
@@ -328,6 +371,7 @@
       }
     };
     update();window.addEventListener('hashchange',update);window.addEventListener('popstate',update);
+    new MutationObserver(update).observe(root,{childList:true,subtree:true});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup,{once:true});else setup();
 })();
