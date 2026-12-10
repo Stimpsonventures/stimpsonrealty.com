@@ -95,7 +95,10 @@ menu_js = """<script>document.querySelectorAll('.menu').forEach(m=>{
 
 assets = ROOT / "tools"
 round_css = (assets / "idx-round10.css").read_text(encoding="utf-8")
+round_css += "\n" + (assets / "idx-approved.css").read_text(encoding="utf-8")
+round_css += "\n" + (assets / "idx-layout.css").read_text(encoding="utf-8")
 round_js = (assets / "idx-round10.js").read_text(encoding="utf-8")
+round_js += "\n" + (assets / "idx-layout.js").read_text(encoding="utf-8")
 registration_css = (assets / "idx-registration.css").read_text(encoding="utf-8")
 registration_js = (assets / "idx-registration.js").read_text(encoding="utf-8")
 out = f"""<!DOCTYPE html>

@@ -75,17 +75,6 @@
     bar.append(link);
   }
   root.before(bar);
-  if (root.matches('.IDX-category-results')) {
-    // Use IDX's own switch so its map controls, markers and resizing stay in sync.
-    const startWithListings=()=>{
-      const toggle=find('#idx-results-map-toggle');
-      if (toggle?.offsetWidth && toggle.textContent.trim().toLowerCase()==='hide map' &&
-          !find('#idx-results-content')?.classList.contains('idx-map--toggle') &&
-          window.performance?.getEntriesByType('navigation')[0]?.type!=='back_forward') toggle.click();
-    };
-    if(document.readyState==='complete')startWithListings();
-    else window.addEventListener('load',startWithListings,{once:true});
-  }
   if (root.matches('.IDX-page-myaccount')) {
     const tabs = document.createElement('nav');
     tabs.className = 'sr-library';
