@@ -295,6 +295,31 @@
     }
     const desc=q('#IDX-detailsDescription');
     if(desc)desc.prepend(el('div','eyebrow','About this property'));
+    const photo=q('#IDX-primaryPhoto .swiper'),photos=q('#IDX-detailsPhotoGalleryLink');
+    if(photo&&photos){
+      // Keep the native gallery URL, attribution, slide controls and photo count.
+      const holder=photos.closest('.IDX-tooltip-wrapper')||photos;
+      holder.classList.add('r-all-photos');
+      photos.textContent='View all photos ↗';
+      photo.append(holder);
+    }
+    if(gallery){
+      const saved=link('r-view-saved','View saved','/idx/myaccount');
+      gallery.prepend(saved);
+      const id=fact('listingID');
+      if(id)gallery.append(el('span','r-gallery-mls','MLS #'+id));
+    }
+    const share=q('#IDX-detailsShareThis');
+    if(share){
+      const disclosure=el('details','r-sharing');
+      disclosure.append(el('summary','','Share listing'));
+      share.before(disclosure);disclosure.append(share);
+    }
+    const similar=q('#IDX-detailsSimilar');
+    if(similar){
+      const update=()=>{similar.hidden=/No listings found/i.test(similar.textContent)&&!q('a[href*="/details/listing"]',similar)};
+      new MutationObserver(update).observe(similar,{childList:true,subtree:true});update();
+    }
   }
   function mapPage(){
     const wrap=q('#IDX-searchPageWrapper');if(!wrap)return;
@@ -464,7 +489,7 @@
      if(!s.name||s.disabled)continue;
      mount(s,s.name);mounted.get(s)?.();
    }
-   for(const s of root.querySelectorAll('.r-refine input[data-preset]'))mount(s,s.dataset.preset);
+   for(const s of root.querySelectorAll('.r-refine input[data-preset]')){mount(s,s.dataset.preset);mounted.get(s)?.()}
    const year=root.querySelector('#sr-year');if(year)year.placeholder='Earliest year';
    for(const fav of root.querySelectorAll('.listing-card__favorite')){
      const label=fav.querySelector('svg')?.getAttribute('alt');if(!label)continue;

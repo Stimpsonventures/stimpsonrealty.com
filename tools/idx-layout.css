@@ -369,3 +369,39 @@ main.r-stage #IDX-main.IDX-category-results{height:auto!important;max-height:non
 .r-stage #IDX-main.r-detail #IDX-detailsShareThis{margin:14px 0}
 .r-stage #IDX-main.r-detail #IDX-detailsShareThis :is(a,button,div.st-btn){filter:grayscale(1)}
 @media(max-width:520px){.r-stage #IDX-main.r-detail #IDX-detailsDescription{padding:17px!important}}
+
+/* Keep the two map panes and their toolbars inside the same outer edges. */
+.r-stage #IDX-main.r-map-page #prime-map-search-page{margin-top:0!important}
+.r-stage #IDX-main.r-map-page #prime-map-search--results--header--sub{flex:1 1 0!important;width:auto!important;min-width:0!important}
+.r-stage #IDX-main.r-map-page #prime-map-search--results--header .r-list-switch{flex:none;width:auto!important;white-space:nowrap;height:36px;min-height:0;padding:0 15px;line-height:36px}
+.r-stage #IDX-main.r-map-page #fly-to-options-containers .pm-ccz-fly-to-field{margin:0!important;padding:0!important;width:100%!important;display:block}
+.r-stage #IDX-main.r-map-page .pm-ccz-fly-to-field>section:first-child{display:none}
+.r-stage #IDX-main.r-map-page .listing-card__prop-status{position:absolute!important;inset:12px auto auto 12px!important;z-index:2;pointer-events:none}
+.r-stage #IDX-main.r-map-page .listing-card__banner-info{inset:auto auto 8px 10px!important}
+.r-stage #IDX-main #IDX-searchForm .IDX-advanced-fields__header:not(:has(#IDX-loadingScreen:not([style*="display: none"]))){display:none!important}
+.r-stage #IDX-main #IDX-searchForm .r-menu input[type=search]{height:38px;padding:0 9px;border:1px solid #bdb5a6;border-radius:0}
+.r-stage #IDX-main #IDX-searchForm .r-menu label[hidden]{display:none!important}
+.r-stage #IDX-main #IDX-searchForm .approved-picker summary:focus-visible{outline:2px solid #916815;outline-offset:2px}
+.r-stage #IDX-main.r-detail #IDX-searchControls>a::after,.r-stage #IDX-main.r-detail #IDX-searchControls>a::before{content:none!important;display:none!important}
+.r-stage #IDX-main.r-detail #IDX-primaryPhoto .swiper-pagination{inset:15px auto auto 15px!important;width:auto!important;font:800 11px Arial;letter-spacing:.1em}
+.r-stage #IDX-main.r-detail #IDX-primaryPhoto .r-all-photos{position:absolute;inset:auto 15px 30px auto;z-index:4;width:auto}
+.r-stage #IDX-main.r-detail #IDX-detailsPhotoGalleryLink{display:inline-flex!important;align-items:center;background:white!important;color:#171717!important;padding:12px 15px!important;border:1px solid #ded9cd!important;border-radius:0!important;font:800 10px Arial!important;text-transform:uppercase;letter-spacing:.09em}
+.r-stage #IDX-main.r-detail #IDX-primaryPhoto>div:last-child:not(.swiper){padding:7px 0;font:12px/1.45 Arial;color:#514c44}
+.r-stage #IDX-main.r-detail #IDX-detailsSlidesActions{margin:0!important}
+.r-stage #IDX-main.r-detail #IDX-detailsSlidesActions :is(.IDX-tooltip-wrapper,.r-gallery-tools){margin:0!important;padding:0!important}
+.r-stage #IDX-main.r-detail #IDX-detailsSlidesActions a{white-space:nowrap;width:auto!important;flex:none!important;text-transform:uppercase}
+.r-stage #IDX-main.r-detail .r-gallery-mls{margin-left:auto;font:12px Arial;color:#615c53}
+.r-stage #IDX-main.r-detail .r-sharing{margin:12px 0 0}
+.r-stage #IDX-main.r-detail .r-sharing summary{cursor:pointer;color:#685019;text-decoration:underline;text-underline-offset:3px;font:13px Arial}
+.r-stage #IDX-main.r-detail #IDX-detailsSimilar[hidden]{display:none!important}
+.r-stage #IDX-main.r-detail #IDX-detailsDescriptionActions{margin:14px 0 0;padding:0}
+.r-stage #IDX-main.r-detail #IDX-detailsDescription p{margin:12px 0 0!important;padding:0;height:auto!important;max-height:none!important}
+.r-stage #IDX-main.r-detail #IDX-detailsSlidesActions #IDX-saveProperty i{display:none}
+.r-stage #IDX-main.r-detail #IDX-detailsSlidesActions #IDX-saveProperty:not(.IDX-removeProperty):before{content:"♡";font:21px/1 Arial}
+.r-stage #IDX-main.r-detail #IDX-detailsSlidesActions .IDX-removeProperty:before{content:"♥"!important;color:#c52035!important;font:21px/1 Arial}
+.r-stage #IDX-main.r-detail #IDX-detailsSlidesActions .IDX-removeProperty i{display:none}
+@media(max-width:790px){
+ .r-stage #IDX-main.r-detail #IDX-detailsTopNav #IDX-searchControls a#IDX-detailsTopModifySearch{display:inline-flex!important}
+ .r-stage #IDX-main.r-detail .r-inquire{margin-bottom:14px!important}
+ .r-stage #IDX-main.r-detail .r-gallery-mls{margin-left:0}
+}
