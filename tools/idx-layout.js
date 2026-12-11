@@ -376,6 +376,30 @@
       const settings=el('section','r-map-criteria');
       settings.append(el('div','r-caption','Additional MLS search criteria'));
       for(const group of all('.property-status-filter-container,.more-filter-option:not(.sqft-filter-container)',native))settings.append(group);
+      const status=settings.querySelector('.property-status-filter-container');
+      if(status){
+        const picker=el('details','r-picker approved-picker'),summary=el('summary'),menu=el('div','r-menu');
+        const choices=Array.from(status.children);
+        for(const row of choices){
+          const input=q('input',row),label=q('label',row);
+          if(!label||!input)continue;
+          label.textContent=input.value==='any'?'Any':input.value;
+          label.prepend(input);
+          menu.append(label);
+        }
+        const sync=()=>{
+          const checked=all('input:checked',menu).filter(input=>input.value!=='any');
+          summary.textContent=checked.map(input=>input.value).join(', ')||'Any';
+          summary.setAttribute('aria-label','Listing Status, '+summary.textContent);
+        };
+        picker.append(summary,menu);
+        status.replaceChildren(el('div','r-label','Listing Status'),picker);
+        status.addEventListener('change',()=>requestAnimationFrame(sync));
+        picker.addEventListener('toggle',sync);
+        footer.addEventListener('click',()=>requestAnimationFrame(sync));
+        picker.addEventListener('keydown',event=>{if(event.key==='Escape'){picker.open=false;summary.focus()}});
+        sync();
+      }
       settings.append(link('r-map-all-settings','All MLS search options →','/idx/search/advanced'));
       footer.before(settings);
       for(const [s,label] of [['.min-price-filter select','Minimum price'],['.max-price-filter select','Maximum price'],['.property-type-filter-container select','Property type'],['.sqft-filter-container input','Square footage']]){
@@ -456,7 +480,8 @@
    const title=s.labels?.[0]?.textContent.trim()||s.getAttribute('aria-label')||k;
    const box=document.createElement('details'),head=document.createElement('summary'),menu=document.createElement('div');
    box.className='r-picker approved-picker';menu.className='r-menu';box.append(head,menu);
-   const current=()=>select?[...s.selectedOptions].filter(o=>o.value).map(o=>o.value):s.value?[s.value]:[];
+   const mapNumber=!select && !!s.closest('.r-map-grid');
+   const current=()=>select?[...s.selectedOptions].filter(o=>o.value).map(o=>o.value):s.value && !(mapNumber && Number(s.value)===0)?[s.value]:[];
    function choices(){
      const items=new Map((nums||[]).map(value=>[String(value),fmt(k,value)]));
      if(select){
@@ -474,7 +499,7 @@
    function choose(value,on){
      if(select&&value&&![...s.options].some(o=>o.value===value))s.add(new Option(fmt(k,value),value));
      if(multi){for(const o of s.options)if(!value||!o.value||o.value===value)o.selected=!!value&&!!o.value&&on}
-     else s.value=on?value:'';
+     else s.value=on&&value?value:(mapNumber?'0':'');
      s.dispatchEvent(new Event('input',{bubbles:true}));
      s.dispatchEvent(new Event('change',{bubbles:true}));
      sync();

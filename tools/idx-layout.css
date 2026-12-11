@@ -420,3 +420,8 @@ main.idx-shell .sr-search-bar a,main.idx-shell .sr-search-bar a span{font:900 11
 .r-stage #IDX-main .r-map-grid .r-menu input[type=checkbox]{width:16px;height:16px;margin:0}
 @media(max-width:800px){.r-stage #IDX-main .r-expanded .r-map-criteria{grid-template-columns:repeat(2,minmax(0,1fr));padding:16px}}
 @media(max-width:520px){.r-stage #IDX-main .r-expanded .r-map-criteria{grid-template-columns:minmax(0,1fr)}}
+
+.r-stage #IDX-main .r-map-criteria .property-status-filter-container:has(.approved-picker){display:block!important}
+.r-stage #IDX-main .r-map-criteria .property-status-filter-container>.r-label{display:block;margin:0 0 7px;font:800 11px/16px Arial;letter-spacing:.08em;text-transform:uppercase;color:#4e483f}
+.r-stage #IDX-main .r-map-grid .approved-picker[open] .r-menu label{font:13px/18px Arial!important;text-transform:none!important;letter-spacing:0!important;display:flex;gap:8px;align-items:center;cursor:pointer}
+.r-stage #IDX-main .r-map-grid .approved-picker[open] .r-menu input[type=checkbox]{appearance:auto!important;position:static!important;opacity:1!important;flex:none}
