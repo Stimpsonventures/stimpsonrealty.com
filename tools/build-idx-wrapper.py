@@ -34,7 +34,7 @@ assert n == 2, "expected nav + footer logo, found %d" % n
 # Relative links and assets -> absolute.
 chrome = re.sub(r'(href|src)="(?!https?:|//|#|mailto:|tel:|data:)([^"]*)"', lambda m: '%s="%s/%s"' % (m.group(1), BASE, m.group(2)), chrome)
 styles = re.sub(r"url\((['\"]?)(assets/)", lambda m: "url(%s%s/%s" % (m.group(1), BASE, m.group(2)), styles)
-chrome = chrome.replace(' class="active" href', " href")
+chrome = chrome.replace('class="active" href', 'class="active" aria-current="location" href', 1)
 
 idx_css = """<style id="idx-wrapper-scope">
 /* IDX Broker's pages read these colour settings; this is what makes them match the site. */

@@ -193,7 +193,7 @@
         [control,read]=choices(title,items,selected,multiple);
       }else{
         control=el('input');control.type=k==='aw_address'?'text':'number';
-          if(['lp','hp','sqft','acres','add'].includes(k))control.dataset.preset=k;
+        if(control.type==='number')control.dataset.preset=k;
         if(control.type==='number'){control.min='0';control.step=k==='acres'?'any':'1'}
         control.placeholder=placeholder||'Any';control.value=selected[0]||'';control.setAttribute('aria-label',title);
         read=()=>control.value.trim()?[control.value.trim()]:[];
@@ -326,6 +326,15 @@
     const head=heading('Browse by location','Explore East Idaho.');
     head.classList.add('r-map-heading');wrap.before(head);
     root.classList.add('r-map-page');
+    wrap.addEventListener('click', event => {
+      if(event.defaultPrevented || event.target.closest('a,button,input,[role="button"],.listing-card__favorite'))return;
+      const card=event.target.closest('.listing-card__parent,.leaflet-popup-content');
+      const listing=card?.querySelector('a[href*="/idx/details/listing/"]');
+      if(listing && !window.getSelection()?.toString()){
+        if(event.ctrlKey || event.metaKey)window.open(listing.href,'_blank','noopener');
+        else location.assign(listing.href);
+      }
+    });
     const switchView=button('r-list-switch','List view',()=>{
       const listOnly=root.classList.toggle('r-list-only');
       switchView.textContent=listOnly?'Map view':'List view';
@@ -364,6 +373,11 @@
       });
       toggle.setAttribute('aria-expanded','false');
       footer.before(toggle);
+      const settings=el('section','r-map-criteria');
+      settings.append(el('div','r-caption','Additional MLS search criteria'));
+      for(const group of all('.property-status-filter-container,.more-filter-option:not(.sqft-filter-container)',native))settings.append(group);
+      settings.append(link('r-map-all-settings','All MLS search options →','/idx/search/advanced'));
+      footer.before(settings);
       for(const [s,label] of [['.min-price-filter select','Minimum price'],['.max-price-filter select','Maximum price'],['.property-type-filter-container select','Property type'],['.sqft-filter-container input','Square footage']]){
         q(s,native)?.setAttribute('aria-label',label);
       }
@@ -429,9 +443,11 @@
  const root=document.querySelector('.r-stage #IDX-main')||document.querySelector('.idx-shell #IDX-main');
  if(!root)return;
  const price=[50,100,150,200,250,300,350,400,450,500,550,600,650,750,850,950,1050,1150,1250,1500,1750,2000,2500].map(x=>x*1000);
- const presets={lp:price,hp:price,sqft:[1000,1500,2000,3000,4000],acres:[.25,.5,1,2,5,10,20,40],add:[7,30]};
+ const area=[1000,1500,2000,3000,4000];
+ const currentYear=new Date().getFullYear();
+ const presets={lp:price,hp:price,sqft:area,amin_abvGradeSqft:area,amax_abvGradeSqft:area,acres:[.25,.5,1,2,5,10,20,40],add:[7,30],amin_yearBuilt:Array.from({length:currentYear-1798},(_,index)=>1800+index)};
  const hints={lp:'Min',hp:'Max',sqft:'Any size',acres:'Any acreage'};
- const fmt=(k,x)=>({lp:'$',hp:'$'})[k]?'$'+Number(x).toLocaleString('en-US'):Number(x).toLocaleString('en-US')+({sqft:'+ sq. ft.',acres:'+ acres',add:' days'})[k];
+ const fmt=(k,x)=>k==='amin_yearBuilt'?String(x):({lp:'$',hp:'$'})[k]?'$'+Number(x).toLocaleString('en-US'):Number(x).toLocaleString('en-US')+({sqft:'+ sq. ft.',amin_abvGradeSqft:'+ sq. ft.',amax_abvGradeSqft:' sq. ft.',acres:'+ acres',add:' days'})[k];
  const mounted=new WeakMap();
  function mount(s,k){
    if(mounted.has(s))return;
@@ -441,7 +457,15 @@
    const box=document.createElement('details'),head=document.createElement('summary'),menu=document.createElement('div');
    box.className='r-picker approved-picker';menu.className='r-menu';box.append(head,menu);
    const current=()=>select?[...s.selectedOptions].filter(o=>o.value).map(o=>o.value):s.value?[s.value]:[];
-   const choices=()=>new Map([...(nums||[]).map(x=>[String(x),fmt(k,x)]),...(select?[...s.options].filter(o=>o.value&&!o.disabled).map(o=>[o.value,nums?fmt(k,o.value):o.text.trim()]):current().map(x=>[x,fmt(k,x)]))]);
+   function choices(){
+     const items=new Map((nums||[]).map(value=>[String(value),fmt(k,value)]));
+     if(select){
+       for(const option of s.options){
+         if(option.value && !option.disabled)items.set(option.value,nums?fmt(k,option.value):option.text.trim().replace(/bank owned\s*\/\s*reo/ig,'Bank Owned/REO'));
+       }
+     }else for(const value of current())items.set(value,fmt(k,value));
+     return nums?new Map([...items].sort(([a],[b])=>Number(a)-Number(b))):items;
+   }
    function sync(){
      const opts=choices(),value=current().map(x=>opts.get(x)||x).join(', ')||hints[k]||'Any';
      if(head.textContent!==value)head.textContent=value;
@@ -460,18 +484,13 @@
    function render(){
      menu.replaceChildren();
      const opts=choices(),active=current();
-     if(nums||opts.size>12){
-       const entry=document.createElement('input');entry.type='search';entry.placeholder=nums?'Enter '+title.toLowerCase():'Find '+title.toLowerCase();entry.setAttribute('aria-label',entry.placeholder);
-       if(nums)entry.inputMode=k==='acres'?'decimal':'numeric';
+     if(!nums && opts.size>12){
+       const entry=document.createElement('input');entry.type='search';entry.placeholder='Find '+title.toLowerCase();entry.setAttribute('aria-label',entry.placeholder);
        menu.append(entry);
-       const custom=document.createElement('button');custom.type='button';custom.hidden=true;menu.append(custom);
        entry.oninput=()=>{
-         const raw=entry.value.trim().replace(/[$,]/g,'');
-         for(const row of menu.querySelectorAll('label'))row.hidden=!row.textContent.replace(/[$,]/g,'').toLowerCase().includes(raw.toLowerCase());
-         custom.hidden=!(nums&&/^\d*\.?\d+$/.test(raw)&&(+raw%1===0||k==='acres'));
-         if(!custom.hidden){custom.textContent='Use '+fmt(k,raw);custom.onclick=()=>choose(String(+raw),true)}
+         for(const row of menu.querySelectorAll('label'))row.hidden=!row.textContent.toLowerCase().includes(entry.value.trim().toLowerCase());
        };
-       entry.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if(!custom.hidden)custom.click()}};
+       entry.onkeydown=e=>{if(e.key==='Enter')e.preventDefault()};
      }
      for(const [value,label] of [['',hints[k]||'Any'],...opts]){
        const row=document.createElement('label'),c=document.createElement('input');
@@ -485,6 +504,21 @@
    (s.nextElementSibling?.matches('.select2')?s.nextElementSibling:s).after(box);sync();
  }
  function scan(){
+   const remarks=root.querySelector('#IDX-aw_remarksConcat');
+   if(remarks){
+     remarks.disabled=true;
+     const group=remarks.closest('.IDX-advancedPair') || remarks.parentElement;
+     group.hidden=true;
+     group.style.display='none';
+   }
+   for(const source of root.querySelectorAll('#sr-year,.IDX-min-max__inputs input,.r-refine input[type=number]')){
+     const key=source.name||source.dataset.preset;
+     if(presets[key])mount(source,key);
+   }
+   for(const [selector,key] of [['.sqft-filter-container','sqft'],['.acres-filter-container','acres'],['.max-days-filter-container','add']]){
+     const source=root.querySelector('.r-map-grid '+selector+' input');
+     if(source){mount(source,key);mounted.get(source)?.()}
+   }
    for(const s of root.querySelectorAll('#IDX-searchForm select:not(#IDX-ccz-select)')){
      if(!s.name||s.disabled)continue;
      mount(s,s.name);mounted.get(s)?.();
