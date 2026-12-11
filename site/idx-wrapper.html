@@ -897,6 +897,35 @@ main.idx-shell .sr-search-bar a,main.idx-shell .sr-search-bar a span{font:900 11
 .r-stage #IDX-main .r-map-criteria .property-status-filter-container>.r-label{display:block;margin:0 0 7px;font:800 11px/16px Arial;letter-spacing:.08em;text-transform:uppercase;color:#4e483f}
 .r-stage #IDX-main .r-map-grid .approved-picker[open] .r-menu label{font:13px/18px Arial!important;text-transform:none!important;letter-spacing:0!important;display:flex;gap:8px;align-items:center;cursor:pointer}
 .r-stage #IDX-main .r-map-grid .approved-picker[open] .r-menu input[type=checkbox]{appearance:auto!important;position:static!important;opacity:1!important;flex:none}
+
+/* The controls, map and property cards share one desktop frame. */
+@media (min-width:991px){
+  .r-stage #IDX-main.r-map-page #prime-map-search--filter-bar.r-map-grid{
+    margin-bottom:0;
+  }
+  .r-stage #IDX-main.r-map-page #prime-map-search--main-content-container{
+    box-sizing:border-box;
+    border:1px solid var(--edge);
+    border-top:2px solid #cda742;
+    background:white;
+    box-shadow:0 8px 24px #3028170c;
+    height:clamp(460px,72vh,720px)!important;
+  }
+  .r-stage #IDX-main.r-map-page :is(#prime-map-search--map,#prime-map-search--results),
+  .r-stage #IDX-main.r-map-page #prime-map-search--map > #IDX-map{
+    height:100%!important;
+    min-height:0!important;
+    max-height:none!important;
+  }
+  .r-stage #IDX-main.r-map-page #prime-map-search--results{
+    border:0;
+    border-inline-start:1px solid var(--edge);
+  }
+  .r-stage #IDX-main.r-map-page #prime-map-search--results--header{
+    padding:8px 0;
+    border-bottom:1px solid var(--edge);
+  }
+}
 </style>
 <style>.IDX-registrationModal.sr-signup {
   position:fixed!important;top:50%!important;left:50%!important;transform:translate(-50%,-50%);
@@ -1792,7 +1821,12 @@ main.idx-shell .sr-search-bar a,main.idx-shell .sr-search-bar a span{font:900 11
         show.setAttribute('aria-expanded','false');head.append(show);
       }
     }
-    mount();new MutationObserver(mount).observe(wrap,{childList:true,subtree:true});
+    mount();
+    new MutationObserver(records=>{
+      // IDX replaces its toolbar and filter controls. Tile and card updates
+      // inside their own panes do not replace either control.
+      if(records.some(record=>!record.target.closest?.('#prime-map-search--map,.listing-card__parent')))mount();
+    }).observe(wrap,{childList:true,subtree:true});
   }
   function account(){
     root.classList.add('r-account');
@@ -1931,7 +1965,8 @@ main.idx-shell .sr-search-bar a,main.idx-shell .sr-search-bar a span{font:900 11
  }
  let pending=false;
  new MutationObserver(records=>{
-   if(pending||!records.some(r=>r.type==='attributes'||[...r.addedNodes].some(n=>n.nodeType===1&&!n.closest('.approved-picker'))))return;
+   if(pending||!records.some(r=>!r.target.closest?.('.leaflet-pane') &&
+     (r.type==='attributes'||[...r.addedNodes].some(n=>n.nodeType===1&&!n.closest('.approved-picker')))))return;
    pending=true;requestAnimationFrame(()=>{pending=false;scan()});
  }).observe(root,{subtree:true,childList:true,attributes:true,attributeFilter:['alt']});
  for(const type of ['pointerdown','focusin'])document.addEventListener(type,e=>{for(const box of root.querySelectorAll('.approved-picker[open]'))if(!box.contains(e.target))box.open=false});
@@ -1980,11 +2015,23 @@ main.idx-shell .sr-search-bar a,main.idx-shell .sr-search-bar a span{font:900 11
       }
     }
   }
-  refresh();
+  // Observe visibility changes only inside registration dialogs. Dragging
+  // the map updates inline transforms on unrelated elements every frame.
+  const watched=new WeakSet();
+  const dialogObserver=new MutationObserver(refresh);
+  function watchDialogs(){
+    for(const box of document.querySelectorAll('.IDX-registrationModal')){
+      if(watched.has(box))continue;
+      watched.add(box);
+      dialogObserver.observe(box,{subtree:true,childList:true,attributes:true,attributeFilter:['style']});
+    }
+    refresh();
+  }
+  watchDialogs();
   new MutationObserver(records=>{
-    if(records.some(r=>r.target.closest?.('.IDX-registrationModal') ||
-      [...r.addedNodes].some(n=>n.matches?.('.IDX-registrationModal') || n.querySelector?.('.IDX-registrationModal'))))refresh();
-  }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['style']});
+    if(records.some(r=>!r.target.closest?.('.leaflet-pane') &&
+      [...r.addedNodes].some(n=>n.matches?.('.IDX-registrationModal') || n.querySelector?.('.IDX-registrationModal'))))watchDialogs();
+  }).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
 </body></html>

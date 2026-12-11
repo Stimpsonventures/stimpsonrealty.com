@@ -419,7 +419,12 @@
         show.setAttribute('aria-expanded','false');head.append(show);
       }
     }
-    mount();new MutationObserver(mount).observe(wrap,{childList:true,subtree:true});
+    mount();
+    new MutationObserver(records=>{
+      // IDX replaces its toolbar and filter controls. Tile and card updates
+      // inside their own panes do not replace either control.
+      if(records.some(record=>!record.target.closest?.('#prime-map-search--map,.listing-card__parent')))mount();
+    }).observe(wrap,{childList:true,subtree:true});
   }
   function account(){
     root.classList.add('r-account');
@@ -558,7 +563,8 @@
  }
  let pending=false;
  new MutationObserver(records=>{
-   if(pending||!records.some(r=>r.type==='attributes'||[...r.addedNodes].some(n=>n.nodeType===1&&!n.closest('.approved-picker'))))return;
+   if(pending||!records.some(r=>!r.target.closest?.('.leaflet-pane') &&
+     (r.type==='attributes'||[...r.addedNodes].some(n=>n.nodeType===1&&!n.closest('.approved-picker')))))return;
    pending=true;requestAnimationFrame(()=>{pending=false;scan()});
  }).observe(root,{subtree:true,childList:true,attributes:true,attributeFilter:['alt']});
  for(const type of ['pointerdown','focusin'])document.addEventListener(type,e=>{for(const box of root.querySelectorAll('.approved-picker[open]'))if(!box.contains(e.target))box.open=false});

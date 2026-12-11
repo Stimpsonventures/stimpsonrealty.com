@@ -425,3 +425,32 @@ main.idx-shell .sr-search-bar a,main.idx-shell .sr-search-bar a span{font:900 11
 .r-stage #IDX-main .r-map-criteria .property-status-filter-container>.r-label{display:block;margin:0 0 7px;font:800 11px/16px Arial;letter-spacing:.08em;text-transform:uppercase;color:#4e483f}
 .r-stage #IDX-main .r-map-grid .approved-picker[open] .r-menu label{font:13px/18px Arial!important;text-transform:none!important;letter-spacing:0!important;display:flex;gap:8px;align-items:center;cursor:pointer}
 .r-stage #IDX-main .r-map-grid .approved-picker[open] .r-menu input[type=checkbox]{appearance:auto!important;position:static!important;opacity:1!important;flex:none}
+
+/* The controls, map and property cards share one desktop frame. */
+@media (min-width:991px){
+  .r-stage #IDX-main.r-map-page #prime-map-search--filter-bar.r-map-grid{
+    margin-bottom:0;
+  }
+  .r-stage #IDX-main.r-map-page #prime-map-search--main-content-container{
+    box-sizing:border-box;
+    border:1px solid var(--edge);
+    border-top:2px solid #cda742;
+    background:white;
+    box-shadow:0 8px 24px #3028170c;
+    height:clamp(460px,72vh,720px)!important;
+  }
+  .r-stage #IDX-main.r-map-page :is(#prime-map-search--map,#prime-map-search--results),
+  .r-stage #IDX-main.r-map-page #prime-map-search--map > #IDX-map{
+    height:100%!important;
+    min-height:0!important;
+    max-height:none!important;
+  }
+  .r-stage #IDX-main.r-map-page #prime-map-search--results{
+    border:0;
+    border-inline-start:1px solid var(--edge);
+  }
+  .r-stage #IDX-main.r-map-page #prime-map-search--results--header{
+    padding:8px 0;
+    border-bottom:1px solid var(--edge);
+  }
+}

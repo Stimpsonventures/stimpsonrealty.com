@@ -39,9 +39,21 @@
       }
     }
   }
-  refresh();
+  // Observe visibility changes only inside registration dialogs. Dragging
+  // the map updates inline transforms on unrelated elements every frame.
+  const watched=new WeakSet();
+  const dialogObserver=new MutationObserver(refresh);
+  function watchDialogs(){
+    for(const box of document.querySelectorAll('.IDX-registrationModal')){
+      if(watched.has(box))continue;
+      watched.add(box);
+      dialogObserver.observe(box,{subtree:true,childList:true,attributes:true,attributeFilter:['style']});
+    }
+    refresh();
+  }
+  watchDialogs();
   new MutationObserver(records=>{
-    if(records.some(r=>r.target.closest?.('.IDX-registrationModal') ||
-      [...r.addedNodes].some(n=>n.matches?.('.IDX-registrationModal') || n.querySelector?.('.IDX-registrationModal'))))refresh();
-  }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['style']});
+    if(records.some(r=>!r.target.closest?.('.leaflet-pane') &&
+      [...r.addedNodes].some(n=>n.matches?.('.IDX-registrationModal') || n.querySelector?.('.IDX-registrationModal'))))watchDialogs();
+  }).observe(document.body,{childList:true,subtree:true});
 })();
