@@ -193,6 +193,7 @@
         [control,read]=choices(title,items,selected,multiple);
       }else{
         control=el('input');control.type=k==='aw_address'?'text':'number';
+          if(['lp','hp','sqft','acres','add'].includes(k))control.dataset.preset=k;
         if(control.type==='number'){control.min='0';control.step=k==='acres'?'any':'1'}
         control.placeholder=placeholder||'Any';control.value=selected[0]||'';control.setAttribute('aria-label',title);
         read=()=>control.value.trim()?[control.value.trim()]:[];
@@ -396,4 +397,87 @@
     new MutationObserver(update).observe(root,{childList:true,subtree:true});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup,{once:true});else setup();
+})();
+
+// Display the approved presets while leaving submission and dependent MLS fields with IDX.
+(() => {
+ const root=document.querySelector('.r-stage #IDX-main')||document.querySelector('.idx-shell #IDX-main');
+ if(!root)return;
+ const price=[50,100,150,200,250,300,350,400,450,500,550,600,650,750,850,950,1050,1150,1250,1500,1750,2000,2500].map(x=>x*1000);
+ const presets={lp:price,hp:price,sqft:[1000,1500,2000,3000,4000],acres:[.25,.5,1,2,5,10,20,40],add:[7,30]};
+ const hints={lp:'Min',hp:'Max',sqft:'Any size',acres:'Any acreage'};
+ const fmt=(k,x)=>({lp:'$',hp:'$'})[k]?'$'+Number(x).toLocaleString('en-US'):Number(x).toLocaleString('en-US')+({sqft:'+ sq. ft.',acres:'+ acres',add:' days'})[k];
+ const mounted=new WeakMap();
+ function mount(s,k){
+   if(mounted.has(s))return;
+   const select=s.tagName==='SELECT',multi=!!s.multiple,nums=presets[k];
+   if(!nums&&(!select||!Array.from(s.options).some(o=>o.value)))return;
+   const title=s.labels?.[0]?.textContent.trim()||s.getAttribute('aria-label')||k;
+   const box=document.createElement('details'),head=document.createElement('summary'),menu=document.createElement('div');
+   box.className='r-picker approved-picker';menu.className='r-menu';box.append(head,menu);
+   const current=()=>select?[...s.selectedOptions].filter(o=>o.value).map(o=>o.value):s.value?[s.value]:[];
+   const choices=()=>new Map([...(nums||[]).map(x=>[String(x),fmt(k,x)]),...(select?[...s.options].filter(o=>o.value&&!o.disabled).map(o=>[o.value,nums?fmt(k,o.value):o.text.trim()]):current().map(x=>[x,fmt(k,x)]))]);
+   function sync(){
+     const opts=choices(),value=current().map(x=>opts.get(x)||x).join(', ')||hints[k]||'Any';
+     if(head.textContent!==value)head.textContent=value;
+     head.setAttribute('aria-label',title+', '+value);
+   }
+   function choose(value,on){
+     if(select&&value&&![...s.options].some(o=>o.value===value))s.add(new Option(fmt(k,value),value));
+     if(multi){for(const o of s.options)if(!value||!o.value||o.value===value)o.selected=!!value&&!!o.value&&on}
+     else s.value=on?value:'';
+     s.dispatchEvent(new Event('input',{bubbles:true}));
+     s.dispatchEvent(new Event('change',{bubbles:true}));
+     sync();
+     if(!multi||!value){box.open=false;head.focus()}
+     else for(const c of menu.querySelectorAll('[type=checkbox]'))c.checked=current().includes(c.value);
+   }
+   function render(){
+     menu.replaceChildren();
+     const opts=choices(),active=current();
+     if(nums||opts.size>12){
+       const entry=document.createElement('input');entry.type='search';entry.placeholder=nums?'Enter '+title.toLowerCase():'Find '+title.toLowerCase();entry.setAttribute('aria-label',entry.placeholder);
+       if(nums)entry.inputMode=k==='acres'?'decimal':'numeric';
+       menu.append(entry);
+       const custom=document.createElement('button');custom.type='button';custom.hidden=true;menu.append(custom);
+       entry.oninput=()=>{
+         const raw=entry.value.trim().replace(/[$,]/g,'');
+         for(const row of menu.querySelectorAll('label'))row.hidden=!row.textContent.replace(/[$,]/g,'').toLowerCase().includes(raw.toLowerCase());
+         custom.hidden=!(nums&&/^\d*\.?\d+$/.test(raw)&&(+raw%1===0||k==='acres'));
+         if(!custom.hidden){custom.textContent='Use '+fmt(k,raw);custom.onclick=()=>choose(String(+raw),true)}
+       };
+       entry.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if(!custom.hidden)custom.click()}};
+     }
+     for(const [value,label] of [['',hints[k]||'Any'],...opts]){
+       const row=document.createElement('label'),c=document.createElement('input');
+       c.type='checkbox';c.value=value;c.checked=value?active.includes(value):!active.length;
+       c.onchange=()=>choose(value,c.checked);row.append(c,document.createTextNode(label));menu.append(row);
+     }
+   }
+   box.ontoggle=()=>{if(box.open){for(const other of root.querySelectorAll('.approved-picker[open]'))if(other!==box)other.open=false;render()}};
+   box.onkeydown=e=>{if(e.key==='Escape'){box.open=false;head.focus()}};
+   s.addEventListener('change',sync);mounted.set(s,sync);s.classList.add('approved-source');
+   (s.nextElementSibling?.matches('.select2')?s.nextElementSibling:s).after(box);sync();
+ }
+ function scan(){
+   for(const s of root.querySelectorAll('#IDX-searchForm select:not(#IDX-ccz-select)')){
+     if(!s.name||s.disabled)continue;
+     mount(s,s.name);mounted.get(s)?.();
+   }
+   for(const s of root.querySelectorAll('.r-refine input[data-preset]'))mount(s,s.dataset.preset);
+   const year=root.querySelector('#sr-year');if(year)year.placeholder='Earliest year';
+   for(const fav of root.querySelectorAll('.listing-card__favorite')){
+     const label=fav.querySelector('svg')?.getAttribute('alt');if(!label)continue;
+     fav.tabIndex=0;fav.setAttribute('role','button');fav.setAttribute('aria-label',label);
+     fav.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();fav.querySelector('svg')?.dispatchEvent(new MouseEvent('click',{bubbles:true}))}};
+   }
+ }
+ let pending=false;
+ new MutationObserver(records=>{
+   if(pending||!records.some(r=>r.type==='attributes'||[...r.addedNodes].some(n=>n.nodeType===1&&!n.closest('.approved-picker'))))return;
+   pending=true;requestAnimationFrame(()=>{pending=false;scan()});
+ }).observe(root,{subtree:true,childList:true,attributes:true,attributeFilter:['alt']});
+ for(const type of ['pointerdown','focusin'])document.addEventListener(type,e=>{for(const box of root.querySelectorAll('.approved-picker[open]'))if(!box.contains(e.target))box.open=false});
+ window.addEventListener('pageshow',scan);root.addEventListener('reset',()=>requestAnimationFrame(scan));
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',scan);else scan();
 })();

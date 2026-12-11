@@ -431,7 +431,7 @@ main.idx-shell.r-stage{--edge:#ded9ce;--gold:#d6a52d;--shadow:0 15px 45px #24201
 .r-stage #IDX-main #IDX-tb-group{order:5}
 .r-stage #IDX-main .r-price,.r-range{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8px;min-width:0}
 .r-stage .r-price>.r-label{grid-column:1/-1}
-.r-stage #IDX-main .r-price label{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+.r-stage #IDX-main .r-price label:not(.r-menu label){position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
 .r-stage #IDX-main .r-form .sr-more{display:flex;align-items:center;gap:10px;background:none;border:0;border-top:1px solid var(--edge);padding:25px 0 0;margin:25px 0 0;color:#926c18;font:900 11px Arial;letter-spacing:.13em;text-transform:uppercase}
 .r-plus{display:grid;place-items:center;width:26px;height:26px;border:1px solid #926c18;font:20px/1 Arial}
 .r-chevron{width:14px;height:10px;background:var(--arrow) center no-repeat}
@@ -572,7 +572,7 @@ main.idx-shell.r-stage{--edge:#ded9ce;--gold:#d6a52d;--shadow:0 15px 45px #24201
 .r-stage #IDX-main #IDX-searchForm #IDX-action-buttons,.r-stage #IDX-main #IDX-searchForm #IDX-formSubmit{position:static!important;inset:auto!important;transform:none!important;box-shadow:none!important;float:none!important}
 .r-stage #IDX-main #IDX-searchForm #IDX-formSubmit{height:47px;padding:0 22px!important;line-height:1.2!important}
 .r-stage #IDX-main #IDX-searchForm .IDX-controls>label,.r-stage #IDX-main #IDX-searchForm label.IDX-title--PL{font:800 11px/16px Arial!important;letter-spacing:.08em!important;text-transform:uppercase!important;margin:0 0 7px!important;color:#4e483f!important}
-.r-stage #IDX-main #IDX-searchForm .r-price label{margin:0!important}
+.r-stage #IDX-main #IDX-searchForm .r-price label:not(.r-menu label){margin:0!important}
 .r-stage #IDX-main #IDX-searchForm :is(.IDX-search__content,#IDX-coreSearchFields){background:none;border:none;padding:0;margin:0;width:100%;max-width:none}
 .r-stage #IDX-main.IDX-page-address #IDX-searchForm .IDX-search__content{display:grid;grid-template-columns:1fr;gap:15px}
 .r-stage #IDX-main .r-results .idx-results__listings>[id^=idx-results-category-]::before,.r-stage #IDX-main .r-results .idx-results__listings>[id^=idx-results-category-]::after{display:none}
@@ -776,6 +776,71 @@ main.r-stage #IDX-main.IDX-category-results{height:auto!important;max-height:non
  .r-stage #IDX-main.r-map-page.r-list-only #prime-map-search--results{width:100%;grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:990px){.r-stage #IDX-main.r-map-page .r-list-switch{display:none}}
+
+/* Approved Round 10 controls. Keep the original fields for IDX serialization. */
+.idx-shell.r-stage #IDX-main[data-layout]{max-width:none!important;width:100%!important}
+.r-stage #IDX-main :is(.approved-source,.approved-source+.select2,.r-menu [hidden]){display:none!important}
+.r-stage #IDX-main .approved-picker{position:relative;min-width:0;width:100%;margin:0;padding:0;border:0}
+.r-stage #IDX-main .approved-picker[open]{z-index:100}
+.r-stage #IDX-main #IDX-searchForm :is(.IDX-title--PL,.sr-residential>div>label,.r-label,.IDX-control-label){
+ font:800 11px/16px Arial!important;color:#4e483f!important;letter-spacing:.08em!important;text-transform:uppercase;margin:0 0 7px!important;padding:0!important;min-height:0!important;height:auto!important}
+.r-stage #IDX-main :is(#IDX-searchForm,.r-refine) :is(.r-picker,.sr-residential details)>summary{
+ display:block!important;box-sizing:border-box;width:100%;height:46px!important;padding:0 34px 0 12px!important;list-style:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;border:1px solid #bdb5a6!important;border-radius:0;
+ font:400 13px/44px Arial!important;text-transform:none!important;letter-spacing:normal!important;color:#171717!important;
+ background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%237b5811' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right 14px center!important}
+.r-stage #IDX-main :is(.r-picker,.sr-residential details)>summary:after,.r-stage summary::-webkit-details-marker{display:none!important}
+.r-stage #IDX-main :is(#IDX-searchForm,.r-refine) .r-menu{max-height:250px;z-index:101;box-sizing:border-box;overscroll-behavior:contain}
+.r-stage #IDX-main :is(#IDX-searchForm,.r-refine) :is(.r-menu,.sr-residential details) label:not([hidden]){display:flex!important;align-items:center;gap:9px;margin:0!important;padding:8px 5px!important;height:auto!important;min-height:0!important;font:400 13px/18px Arial!important;text-transform:none!important;letter-spacing:normal!important;color:#171717!important}
+.r-stage #IDX-main :is(#IDX-searchForm,.r-refine) input[type=checkbox]{appearance:auto!important;position:static!important;opacity:1!important;width:16px!important;height:16px!important;min-height:0!important;margin:0!important;accent-color:#916815;flex:none}
+.r-stage #IDX-main #IDX-searchForm :is(#sr-year,.IDX-min-max__inputs input,.r-menu input[type=search]){font:13px Arial!important;width:100%;min-width:0}
+.r-stage #IDX-main #IDX-advanced_abvGradeSqft .IDX-min-max__inputs{display:flex;align-items:center;gap:8px;font:13px Arial}
+.r-stage #IDX-main #IDX-searchForm .IDX-advanced-fields__header:empty{display:none}
+.r-stage #IDX-main .r-menu button:not([hidden]){display:block;width:100%;padding:10px;background:white;color:#715118;border:1px solid #ddd}
+@media(min-width:991px){
+ .r-stage #IDX-main.r-map-page #prime-map-search--main-content-container{display:grid!important;grid-template-columns:minmax(0,51fr) minmax(0,49fr)!important;grid-template-rows:minmax(0,1fr);gap:0;width:100%!important;height:690px!important}
+ .r-stage #IDX-main.r-map-page.r-list-only #prime-map-search--main-content-container{grid-template-columns:minmax(0,1fr)!important}
+ .r-stage #IDX-main.r-map-page :is(#prime-map-search--map,#prime-map-search--results){width:100%!important;min-width:0;max-width:none!important;height:690px!important;max-height:none!important;box-sizing:border-box}
+}
+.r-stage #IDX-main.r-map-page #prime-map-search--results--header{width:100%!important;max-width:none!important;height:auto!important;box-sizing:border-box}
+.r-stage #IDX-main.r-map-page .r-map-grid :is(select,.ti-input,.sqft-filter-container input){border:1px solid #bdb5a6!important;font:13px Arial!important}
+.r-stage #IDX-main.r-map-page #fly-to-options-containers{width:100%;padding:0;margin:0}
+.r-stage #IDX-main.r-map-page #fly-to-options-containers>svg{display:none}
+.r-stage #IDX-main.r-map-page .listing-card__favorite{position:absolute!important;inset:10px 10px auto auto!important;display:grid;place-items:center;background:white;width:40px!important;height:40px!important;box-shadow:0 3px 8px #0002;cursor:pointer;z-index:4}
+.r-stage #IDX-main.r-map-page .listing-card__favorite svg{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.r-stage #IDX-main.r-map-page .listing-card__banner-info{position:absolute;inset:12px auto auto 12px;max-width:calc(100% - 70px);z-index:2}
+.r-stage #IDX-main.r-map-page .listing-card__prop-status{font:800 10px/14px Arial;letter-spacing:.1em;text-transform:uppercase;background:#171717;color:white;border-radius:0;padding:7px 10px}
+.r-stage #IDX-main .IDX-resultsSaveProperty .fa-stack{display:none!important}
+.r-stage #IDX-main :is(.listing-card__favorite,.IDX-resultsSaveProperty .idx-listing-card__action):before{content:"♡"!important;pointer-events:none;font:24px/1 Arial!important;color:#111!important}
+.r-stage #IDX-main :is(.listing-card__favorite:has(svg[alt^="Remove" i]),.IDX-resultsSaveProperty .IDX-removeProperty,.IDX-resultsSaveProperty:has(.IDX-removeProperty) .idx-listing-card__action):before{content:"♥"!important;color:#c52035!important}
+.r-stage #IDX-main .IDX-resultsSaveProperty .idx-listing-card__action{display:grid!important;place-items:center;width:40px;height:40px;background:white}
+.r-stage #IDX-main #IDX-leadToolsBar,.r-stage #IDX-main #IDX-leadToolsBar a{background:transparent!important;color:#685019!important;font:13px/20px Arial!important}
+@media screen{
+ .idx-shell.r-stage #IDX-main.r-detail .sr-steps{display:flex!important;align-items:center;justify-content:space-between;padding:0;background:transparent;margin:0 0 10px}
+ .idx-shell.r-stage #IDX-main.r-detail .sr-steps a{display:flex;align-items:center;min-height:40px;color:#685019!important;font:600 12px/1.4 Arial!important;text-decoration:underline!important;text-underline-offset:4px}
+ .idx-shell.r-stage #IDX-main .sr-Next{margin-left:auto}
+}
+.r-stage #IDX-main.r-detail #IDX-detailsTopNav,.r-stage #IDX-main.r-detail #IDX-searchControls{display:flex;align-items:center;flex-wrap:wrap;gap:14px;padding:0!important;margin:0!important;background:transparent!important;border:0;min-height:0;height:auto}
+.r-stage #IDX-main.r-detail #IDX-detailsTopNav{justify-content:space-between;margin-bottom:8px!important}
+.r-stage #IDX-main.r-detail #IDX-detailsTopNav a{color:#685019!important;font:600 12px/20px Arial!important;text-transform:none;letter-spacing:normal;border:0!important;padding:5px 0!important;margin:0;background:transparent!important}
+.r-stage #IDX-main.r-detail #IDX-detailsTopNav :is(#IDX-detailsTopNavPrev,#IDX-detailsTopNavNext,img,a:before,a:after),.r-stage #IDX-main.r-detail #IDX-detailsHeader .IDX-row:before,.r-stage #IDX-main.r-detail #IDX-detailsHeader .IDX-row:after{display:none!important;content:none!important}
+.r-stage #IDX-main.r-detail #IDX-detailsDescription{box-sizing:border-box;margin:24px 0 0!important;width:100%!important;padding:27px!important;background:white;border:1px solid #ded9cd}
+.r-stage #IDX-main.r-detail #IDX-detailsDescription .IDX-clamp__target{display:block;max-height:none;overflow:visible;-webkit-line-clamp:unset}
+.r-stage #IDX-main.r-detail #IDX-detailsDescription label[for=expanded]{display:none}
+.r-stage #IDX-main.r-detail #IDX-detailsFields .IDX-panel{margin:15px 0 0;border:1px solid #ded9cd;background:white}
+.r-stage #IDX-main.r-detail #IDX-detailsFields .IDX-panel-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 22px;padding:21px 19px;background:white}
+.r-stage #IDX-main.r-detail #IDX-detailsFields .IDX-panel-body:before,.r-stage #IDX-main.r-detail #IDX-detailsFields .IDX-panel-body:after{display:none}
+.r-stage #IDX-main.r-detail #IDX-detailsFields .IDX-field{display:flex;flex-direction:column;gap:5px;margin:0;width:100%;overflow-wrap:anywhere;font:14px/1.5 Arial}
+.r-stage #IDX-main.r-detail #IDX-detailsFields .IDX-label{font:800 10px/15px Arial;letter-spacing:.09em;text-transform:uppercase;color:#645e54}
+.r-stage #IDX-main.r-detail #IDX-detailsFields .IDX-label:after{content:none}
+.r-stage #IDX-main.r-detail #IDX-detailsSlidesActions>.IDX-inline-buttons{justify-content:flex-start;display:flex;flex-wrap:wrap;gap:8px}
+.r-stage #IDX-main.r-detail #IDX-detailsSlidesActions .r-gallery-tools{display:contents}
+.r-stage #IDX-main.r-detail #IDX-detailsSlidesActions a{box-sizing:border-box;height:40px!important;min-height:40px!important;line-height:16px!important}
+.r-stage #IDX-main.r-detail #IDX-detailsContact :is(#IDX-detailscontactContent,#IDX-detailscontactFormWrap,#IDX-detailscontactContactForm){margin:0;border:none;box-shadow:none;padding:0}
+.r-stage #IDX-main.r-detail #IDX-detailsContact #IDX-detailscontactContainer{padding:18px;border:none;margin:0}
+.r-stage #IDX-main.r-detail #IDX-detailsContact :is(button[type=submit],input[type=submit],#IDX-submitBtn){font:800 11px Arial!important;letter-spacing:.1em;border-radius:0}
+.r-stage #IDX-main.r-detail #IDX-detailsShareThis{margin:14px 0}
+.r-stage #IDX-main.r-detail #IDX-detailsShareThis :is(a,button,div.st-btn){filter:grayscale(1)}
+@media(max-width:520px){.r-stage #IDX-main.r-detail #IDX-detailsDescription{padding:17px!important}}
 </style>
 <style>.IDX-registrationModal.sr-signup {
   position:fixed!important;top:50%!important;left:50%!important;transform:translate(-50%,-50%);
@@ -1445,6 +1510,7 @@ main.r-stage #IDX-main.IDX-category-results{height:auto!important;max-height:non
         [control,read]=choices(title,items,selected,multiple);
       }else{
         control=el('input');control.type=k==='aw_address'?'text':'number';
+          if(['lp','hp','sqft','acres','add'].includes(k))control.dataset.preset=k;
         if(control.type==='number'){control.min='0';control.step=k==='acres'?'any':'1'}
         control.placeholder=placeholder||'Any';control.value=selected[0]||'';control.setAttribute('aria-label',title);
         read=()=>control.value.trim()?[control.value.trim()]:[];
@@ -1648,6 +1714,89 @@ main.r-stage #IDX-main.IDX-category-results{height:auto!important;max-height:non
     new MutationObserver(update).observe(root,{childList:true,subtree:true});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup,{once:true});else setup();
+})();
+
+// Display the approved presets while leaving submission and dependent MLS fields with IDX.
+(() => {
+ const root=document.querySelector('.r-stage #IDX-main')||document.querySelector('.idx-shell #IDX-main');
+ if(!root)return;
+ const price=[50,100,150,200,250,300,350,400,450,500,550,600,650,750,850,950,1050,1150,1250,1500,1750,2000,2500].map(x=>x*1000);
+ const presets={lp:price,hp:price,sqft:[1000,1500,2000,3000,4000],acres:[.25,.5,1,2,5,10,20,40],add:[7,30]};
+ const hints={lp:'Min',hp:'Max',sqft:'Any size',acres:'Any acreage'};
+ const fmt=(k,x)=>({lp:'$',hp:'$'})[k]?'$'+Number(x).toLocaleString('en-US'):Number(x).toLocaleString('en-US')+({sqft:'+ sq. ft.',acres:'+ acres',add:' days'})[k];
+ const mounted=new WeakMap();
+ function mount(s,k){
+   if(mounted.has(s))return;
+   const select=s.tagName==='SELECT',multi=!!s.multiple,nums=presets[k];
+   if(!nums&&(!select||!Array.from(s.options).some(o=>o.value)))return;
+   const title=s.labels?.[0]?.textContent.trim()||s.getAttribute('aria-label')||k;
+   const box=document.createElement('details'),head=document.createElement('summary'),menu=document.createElement('div');
+   box.className='r-picker approved-picker';menu.className='r-menu';box.append(head,menu);
+   const current=()=>select?[...s.selectedOptions].filter(o=>o.value).map(o=>o.value):s.value?[s.value]:[];
+   const choices=()=>new Map([...(nums||[]).map(x=>[String(x),fmt(k,x)]),...(select?[...s.options].filter(o=>o.value&&!o.disabled).map(o=>[o.value,nums?fmt(k,o.value):o.text.trim()]):current().map(x=>[x,fmt(k,x)]))]);
+   function sync(){
+     const opts=choices(),value=current().map(x=>opts.get(x)||x).join(', ')||hints[k]||'Any';
+     if(head.textContent!==value)head.textContent=value;
+     head.setAttribute('aria-label',title+', '+value);
+   }
+   function choose(value,on){
+     if(select&&value&&![...s.options].some(o=>o.value===value))s.add(new Option(fmt(k,value),value));
+     if(multi){for(const o of s.options)if(!value||!o.value||o.value===value)o.selected=!!value&&!!o.value&&on}
+     else s.value=on?value:'';
+     s.dispatchEvent(new Event('input',{bubbles:true}));
+     s.dispatchEvent(new Event('change',{bubbles:true}));
+     sync();
+     if(!multi||!value){box.open=false;head.focus()}
+     else for(const c of menu.querySelectorAll('[type=checkbox]'))c.checked=current().includes(c.value);
+   }
+   function render(){
+     menu.replaceChildren();
+     const opts=choices(),active=current();
+     if(nums||opts.size>12){
+       const entry=document.createElement('input');entry.type='search';entry.placeholder=nums?'Enter '+title.toLowerCase():'Find '+title.toLowerCase();entry.setAttribute('aria-label',entry.placeholder);
+       if(nums)entry.inputMode=k==='acres'?'decimal':'numeric';
+       menu.append(entry);
+       const custom=document.createElement('button');custom.type='button';custom.hidden=true;menu.append(custom);
+       entry.oninput=()=>{
+         const raw=entry.value.trim().replace(/[$,]/g,'');
+         for(const row of menu.querySelectorAll('label'))row.hidden=!row.textContent.replace(/[$,]/g,'').toLowerCase().includes(raw.toLowerCase());
+         custom.hidden=!(nums&&/^\d*\.?\d+$/.test(raw)&&(+raw%1===0||k==='acres'));
+         if(!custom.hidden){custom.textContent='Use '+fmt(k,raw);custom.onclick=()=>choose(String(+raw),true)}
+       };
+       entry.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if(!custom.hidden)custom.click()}};
+     }
+     for(const [value,label] of [['',hints[k]||'Any'],...opts]){
+       const row=document.createElement('label'),c=document.createElement('input');
+       c.type='checkbox';c.value=value;c.checked=value?active.includes(value):!active.length;
+       c.onchange=()=>choose(value,c.checked);row.append(c,document.createTextNode(label));menu.append(row);
+     }
+   }
+   box.ontoggle=()=>{if(box.open){for(const other of root.querySelectorAll('.approved-picker[open]'))if(other!==box)other.open=false;render()}};
+   box.onkeydown=e=>{if(e.key==='Escape'){box.open=false;head.focus()}};
+   s.addEventListener('change',sync);mounted.set(s,sync);s.classList.add('approved-source');
+   (s.nextElementSibling?.matches('.select2')?s.nextElementSibling:s).after(box);sync();
+ }
+ function scan(){
+   for(const s of root.querySelectorAll('#IDX-searchForm select:not(#IDX-ccz-select)')){
+     if(!s.name||s.disabled)continue;
+     mount(s,s.name);mounted.get(s)?.();
+   }
+   for(const s of root.querySelectorAll('.r-refine input[data-preset]'))mount(s,s.dataset.preset);
+   const year=root.querySelector('#sr-year');if(year)year.placeholder='Earliest year';
+   for(const fav of root.querySelectorAll('.listing-card__favorite')){
+     const label=fav.querySelector('svg')?.getAttribute('alt');if(!label)continue;
+     fav.tabIndex=0;fav.setAttribute('role','button');fav.setAttribute('aria-label',label);
+     fav.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();fav.querySelector('svg')?.dispatchEvent(new MouseEvent('click',{bubbles:true}))}};
+   }
+ }
+ let pending=false;
+ new MutationObserver(records=>{
+   if(pending||!records.some(r=>r.type==='attributes'||[...r.addedNodes].some(n=>n.nodeType===1&&!n.closest('.approved-picker'))))return;
+   pending=true;requestAnimationFrame(()=>{pending=false;scan()});
+ }).observe(root,{subtree:true,childList:true,attributes:true,attributeFilter:['alt']});
+ for(const type of ['pointerdown','focusin'])document.addEventListener(type,e=>{for(const box of root.querySelectorAll('.approved-picker[open]'))if(!box.contains(e.target))box.open=false});
+ window.addEventListener('pageshow',scan);root.addEventListener('reset',()=>requestAnimationFrame(scan));
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',scan);else scan();
 })();
 </script>
 <script>(() => {

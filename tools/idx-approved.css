@@ -35,7 +35,7 @@ main.idx-shell.r-stage{--edge:#ded9ce;--gold:#d6a52d;--shadow:0 15px 45px #24201
 .r-stage #IDX-main #IDX-tb-group{order:5}
 .r-stage #IDX-main .r-price,.r-range{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8px;min-width:0}
 .r-stage .r-price>.r-label{grid-column:1/-1}
-.r-stage #IDX-main .r-price label{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+.r-stage #IDX-main .r-price label:not(.r-menu label){position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
 .r-stage #IDX-main .r-form .sr-more{display:flex;align-items:center;gap:10px;background:none;border:0;border-top:1px solid var(--edge);padding:25px 0 0;margin:25px 0 0;color:#926c18;font:900 11px Arial;letter-spacing:.13em;text-transform:uppercase}
 .r-plus{display:grid;place-items:center;width:26px;height:26px;border:1px solid #926c18;font:20px/1 Arial}
 .r-chevron{width:14px;height:10px;background:var(--arrow) center no-repeat}
