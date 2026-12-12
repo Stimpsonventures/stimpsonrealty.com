@@ -454,3 +454,20 @@ main.idx-shell .sr-search-bar a,main.idx-shell .sr-search-bar a span{font:900 11
     border-bottom:1px solid var(--edge);
   }
 }
+
+/* IDX places Location suggestions in a Select2 menu outside the search form. */
+#select2-IDX-ccz-select-results .IDX-custom-form-element__group {
+  background: white !important;
+  color: #171717;
+  font: 13px/1.4 Arial, sans-serif;
+}
+#select2-IDX-ccz-select-results .select2-results__option--highlighted > .IDX-custom-form-element__group,
+#select2-IDX-ccz-select-results .IDX-custom-form-element__group:hover {
+  background: #f6f2e8 !important;
+}
+#select2-IDX-ccz-select-results .IDX-checkbox__box {
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  border: 1px solid #827b70;
+}
