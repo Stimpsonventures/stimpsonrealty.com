@@ -319,7 +319,7 @@ main.r-stage #IDX-main.IDX-category-results{height:auto!important;max-height:non
 .r-stage #IDX-main :is(.r-picker,.sr-residential details)>summary:after,.r-stage summary::-webkit-details-marker{display:none!important}
 .r-stage #IDX-main :is(#IDX-searchForm,.r-refine) .r-menu{max-height:250px;z-index:101;box-sizing:border-box;overscroll-behavior:contain}
 .r-stage #IDX-main :is(#IDX-searchForm,.r-refine) :is(.r-menu,.sr-residential details) label:not([hidden]){display:flex!important;align-items:center;gap:9px;margin:0!important;padding:8px 5px!important;height:auto!important;min-height:0!important;font:400 13px/18px Arial!important;text-transform:none!important;letter-spacing:normal!important;color:#171717!important}
-.r-stage #IDX-main :is(#IDX-searchForm,.r-refine) input[type=checkbox]{appearance:auto!important;position:static!important;opacity:1!important;width:16px!important;height:16px!important;min-height:0!important;margin:0!important;accent-color:#916815;flex:none}
+.r-stage #IDX-main :is(#IDX-searchForm,.r-refine) input[type=checkbox],#select2-IDX-ccz-select-results input.r-location-check{appearance:auto!important;position:static!important;opacity:1!important;width:16px!important;height:16px!important;min-height:0!important;margin:0!important;accent-color:#916815;flex:none}
 .r-stage #IDX-main #IDX-searchForm :is(#sr-year,.IDX-min-max__inputs input,.r-menu input[type=search]){font:13px Arial!important;width:100%;min-width:0}
 .r-stage #IDX-main #IDX-advanced_abvGradeSqft .IDX-min-max__inputs{display:flex;align-items:center;gap:8px;font:13px Arial}
 .r-stage #IDX-main #IDX-searchForm .IDX-advanced-fields__header:empty{display:none}
@@ -465,9 +465,7 @@ main.idx-shell .sr-search-bar a,main.idx-shell .sr-search-bar a span{font:900 11
 #select2-IDX-ccz-select-results .IDX-custom-form-element__group:hover {
   background: #f6f2e8 !important;
 }
-#select2-IDX-ccz-select-results .IDX-checkbox__box {
-  box-sizing: border-box;
-  width: 16px;
-  height: 16px;
-  border: 1px solid #827b70;
-}
+#select2-IDX-ccz-select-results .IDX-checkbox__box:has(+ .r-location-check) { display:none!important }
+#select2-IDX-ccz-select-results .r-location-check { pointer-events:none }
+#select2-IDX-ccz-select-results .IDX-custom-form-element__group:has(.r-location-check) { display:flex; align-items:center; gap:8px }
+#select2-IDX-ccz-select-results .r-location-check + .IDX-custom-form-element__label { margin:0; padding:0 }

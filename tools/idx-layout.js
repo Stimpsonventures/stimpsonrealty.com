@@ -562,6 +562,39 @@
    }
  }
  let pending=false;
+ // Select2 owns option selection. Mirror it in the same native checkbox
+ // used by the other filters without adding another focus or click target.
+ if(document.querySelector('#IDX-ccz-select')){
+   let list;
+   function syncLocationChecks(){
+     for(const row of list.querySelectorAll('[role="option"][aria-selected]')){
+       const box=row.querySelector('.IDX-checkbox__box');
+       if(!box)continue;
+       let check=box.nextElementSibling;
+       if(!check?.matches('.r-location-check')){
+         check=document.createElement('input');
+         check.type='checkbox';
+         check.className='r-location-check';
+         check.tabIndex=-1;
+         check.setAttribute('aria-hidden','true');
+         box.after(check);
+       }
+       check.checked=row.getAttribute('aria-selected')==='true';
+     }
+   }
+   const observer=new MutationObserver(syncLocationChecks);
+   function watchLocationList(){
+     const current=document.getElementById('select2-IDX-ccz-select-results');
+     if(!current||current===list)return;
+     observer.disconnect();
+     list=current;
+     observer.observe(list,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-selected']});
+     syncLocationChecks();
+   }
+   for(const type of ['focusin','input','click','keydown'])document.addEventListener(type,event=>{
+     if(event.target.closest('#IDX-ccz-select + .select2'))requestAnimationFrame(watchLocationList);
+   });
+ }
  new MutationObserver(records=>{
    if(pending||!records.some(r=>!r.target.closest?.('.leaflet-pane') &&
      (r.type==='attributes'||[...r.addedNodes].some(n=>n.nodeType===1&&!n.closest('.approved-picker')))))return;
