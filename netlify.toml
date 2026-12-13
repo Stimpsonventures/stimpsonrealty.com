@@ -50,3 +50,10 @@
 #   to = "https://stimpsonrealty.com/:splat"
 #   status = 301
 #   force = true
+
+# Cached IDX wrappers still request the previous contact portrait.
+[[redirects]]
+  from = "/assets/idx-zach.webp"
+  to = "/assets/zach-stimpson-contact.jpg"
+  status = 301
+  force = true

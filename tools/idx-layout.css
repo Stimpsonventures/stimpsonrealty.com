@@ -63,7 +63,7 @@
 .r-stage #IDX-main.r-detail #IDX-detailscontactContainer{padding:0 22px 22px;margin:0;width:100%}
 .r-stage #IDX-main.r-detail .r-identity{display:flex;align-items:center;gap:16px;padding:22px;background:#171717;color:white}
 .r-stage #IDX-main.r-detail .r-mobile-identity{display:none}
-.r-portrait{width:94px;height:110px;object-fit:cover;object-position:center 23%;border-radius:7px;border:1px solid #ddd3c3}
+.r-portrait{width:94px;height:110px;object-fit:cover;object-position:center 23%;object-view-box:inset(9% 25% 30% 23%);border-radius:7px;border:1px solid #ddd3c3}
 .r-person strong{font:700 24px/1.1 Arial;letter-spacing:-.04em;color:white}
 .r-person small{display:block;margin:6px 0 12px;color:#edc15d;font:800 10px Arial;letter-spacing:.16em;text-transform:uppercase}
 .r-contact-links{display:flex;gap:6px;flex-wrap:wrap}
@@ -110,7 +110,7 @@
 .r-stage #IDX-main.r-detail .r-person strong{color:#1c1b19;font:900 18px/1.05 Arial;letter-spacing:-.035em}
 .r-stage #IDX-main.r-detail .r-person small{color:#9a711b;letter-spacing:.12em;margin:6px 0 13px}
 .r-stage #IDX-main.r-detail .r-contact-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-.r-stage #IDX-main.r-detail .r-contact-links a{font:800 11px Arial;padding:0 4px;justify-content:center;white-space:nowrap}
+.r-stage #IDX-main.r-detail .r-contact-links a{font:700 12px Arial;padding:0 4px;justify-content:center;white-space:nowrap}
 .r-stage #IDX-main.r-detail .r-intro{padding:20px 19px 0}
 .r-stage #IDX-main.r-detail .r-intro h3{font-size:19px;letter-spacing:-.045em;margin:6px 0}
 .r-stage #IDX-main.r-detail #IDX-detailsAddressStreet{font-size:clamp(31px,3.5vw,49px);margin:3px 0 9px}

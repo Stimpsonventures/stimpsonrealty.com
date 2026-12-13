@@ -280,7 +280,7 @@
     const street=text('#IDX-detailsAddressStreet');
     function identity(){
       const block=el('div','r-identity'),photo=el('img','r-portrait'),name=el('div','r-person'),links=el('div','r-contact-links');
-      photo.src='https://stimpsonrealty.com/assets/idx-zach.webp';photo.alt='Zach Stimpson';
+      photo.src='https://stimpsonrealty.com/assets/zach-stimpson-contact.jpg';photo.alt='Zach Stimpson';
       links.append(link('','☎ Call','tel:+17047753208'),link('','▤ Text','sms:+17047753208'),link('','✉ Email','mailto:stimpsonventures@gmail.com?subject='+encodeURIComponent('Property inquiry — '+street)));
       name.append(el('strong','','Zach Stimpson'),el('small','','Stimpson Realty'),links);
       block.append(photo,name);return block;
