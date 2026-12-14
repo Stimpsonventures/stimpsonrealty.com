@@ -35,6 +35,27 @@
     if(!form||!submit)return;
     const advanced=root.matches('.IDX-page-advanced'),address=root.matches('.IDX-page-address');
     form.classList.add('r-form');
+    if (advanced && window.parent !== window && location.hash === '#home-search') {
+      form.target = '_top';
+      // Keep IDX's live MLS controls and validation, without nesting the site chrome.
+      for (let node = form.parentElement; node; node = node.parentElement) {
+        node.classList.add('home-search-frame');
+      }
+      const style = el('style', '', `
+        html.home-search-frame body.home-search-frame,
+        html.home-search-frame body .home-search-frame {
+          display:block!important; margin:0!important; padding:0!important;
+          width:100%!important; height:auto!important; min-height:0!important;
+        }
+        .home-search-frame > :not(.home-search-frame,head,#IDX-searchForm,.select2-container) {display:none!important}
+        .home-search-frame #IDX-main #IDX-searchForm {margin:0 auto!important;box-shadow:none!important}
+        .home-search-frame #IDX-searchForm .sr-heading {display:none!important}
+      `);
+      document.head.append(style);
+      new ResizeObserver(() => {
+        parent.postMessage({searchHeight: Math.ceil(form.getBoundingClientRect().height)}, 'https://stimpsonrealty.com');
+      }).observe(form);
+    }
     const title=q('.sr-heading',form);
     if(title&&!advanced)q('p',title).textContent=address?'Looking for a property you already know? Start with its street address.':'Enter one or more MLS listing numbers.';
     const note=q('.sr-search-note');
