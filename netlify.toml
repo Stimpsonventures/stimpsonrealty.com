@@ -1,4 +1,5 @@
 [build]
+  command = "node tools/add-analytics.cjs"
   publish = "site"
   functions = "netlify/functions"
 
