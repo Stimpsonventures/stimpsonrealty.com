@@ -78,3 +78,33 @@ for (const page of pages) {
   if (!html.includes('</head>')) throw Error('Missing head in ' + path);
   fs.writeFileSync(path, html.replace('</head>', () => tag + '\n</head>'));
 }
+
+// Defer placeholder photography until visitors approach the listing cards.
+// Live IDX photos are inline custom properties and always take precedence.
+const home = 'site/index.html';
+const deferPhotos = `<style id="sr-listing-fallback">
+html.sr-defer-photos #featured .v6-listing { --listing-photo: none; }
+</style>
+<script>
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  const root = document.documentElement;
+  function release() { root.classList.remove('sr-defer-photos'); }
+  const observer = new IntersectionObserver(function (entries) {
+    if (entries.some(function (e) { return e.isIntersecting; })) {
+      release();
+      observer.disconnect();
+    }
+  }, {rootMargin:'650px 0px'});
+  document.addEventListener('DOMContentLoaded', function () {
+    const section = document.getElementById('featured');
+    if (section) observer.observe(section);
+    else release();
+  }, {once:true});
+  root.classList.add('sr-defer-photos');
+})();
+</script>`;
+const homepage = fs.readFileSync(home, 'utf8');
+if (!homepage.includes('id="sr-listing-fallback"')) {
+  fs.writeFileSync(home, homepage.replace('</head>', () => deferPhotos + '\n</head>'));
+}
