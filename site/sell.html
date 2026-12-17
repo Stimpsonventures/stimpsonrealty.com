@@ -228,4 +228,15 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 <script>
 // Shared V6.2.2 seller net calculator — same implementation on Sell and Resources.
 (function(){const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n);document.querySelectorAll('[data-seller-net]').forEach(root=>{const fields=[...root.querySelectorAll('input[name]')];function update(){const v={};fields.forEach(f=>{let n=Number(f.value);if(!Number.isFinite(n)||n<0)n=0;if(['commission','closing'].includes(f.name))n=Math.min(100,n);v[f.name]=n});const amounts={price:v.price,payoff:v.payoff,commission:v.price*v.commission/100,closing:v.price*v.closing/100,concessions:v.concessions,other:v.other};const net=amounts.price-amounts.payoff-amounts.commission-amounts.closing-amounts.concessions-amounts.other;root.querySelector('.sr-net-total').textContent=money(net);root.querySelector('.sr-net-total').classList.toggle('sr-net-negative',net<0);Object.entries(amounts).forEach(([k,n])=>{root.querySelector('[data-out="'+k+'"]').textContent=(k==='price'?'':'−')+money(n)})}fields.forEach(f=>f.addEventListener('input',update));update()})})();
-</script><script>const srAddress=new URLSearchParams(location.search).get('address');if(srAddress){const field=document.querySelector('form[name="seller-valuation"] input[name="property_address"]');if(field)field.value=srAddress.slice(0,200);}</script></body></html>
+</script><script>let srAddress=new URLSearchParams(location.search).get('address');
+try {
+  const key='sr-valuation-prefill';
+  const raw=sessionStorage.getItem(key);
+  sessionStorage.removeItem(key);
+  if (!srAddress && raw && location.hash==='#valuation') {
+    const data=JSON.parse(raw);
+    const age=Date.now()-data.time;
+    if (age>=0 && age<120000 && typeof data.address==='string') srAddress=data.address;
+  }
+} catch {}
+if(srAddress){const field=document.querySelector('form[name="seller-valuation"] input[name="property_address"]');if(field)field.value=srAddress.slice(0,200);}</script></body></html>
