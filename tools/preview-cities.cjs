@@ -16,11 +16,11 @@ const data=[
       "Start along the falls on River Parkway. Cross Broadway Bridge and look back toward the west bank for a different view of the cascades."
     ],
     [
-      "An island garden",
+      "An Island Garden",
       "In the middle of the Snake, the Japanese Friendship Garden has a stone lantern from Tokai-Mura, Japan. Look for the winding path across the pond."
     ],
     [
-      "Downtown on foot",
+      "Downtown On Foot",
       "From the river, head east along Broadway and turn onto Park Avenue. Walk the blocks around the Colonial Theater to see the old commercial district."
     ],
     [
@@ -41,7 +41,7 @@ const data=[
       "Built in 1911, the Rexburg Tabernacle survived the 1976 Teton Dam flood. Its facade on Center Street is one of downtown’s most recognizable landmarks."
     ],
     [
-      "The campus hill",
+      "The Campus Hill",
       "Walk uphill from downtown toward the university. If you’re considering a nearby home, try the return trip as well to see how the grade changes block by block."
     ],
     [
