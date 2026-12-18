@@ -3,36 +3,134 @@ if(process.env.CONTEXT==='deploy-preview'){
 const fs=require('node:fs');
 const template=fs.readFileSync('site/buy.html','utf8');
 const data=[
-['Idaho Falls','22399','Compare the cost of owning a home on either side of the city boundary.','Who supplies power to the house?','Idaho Falls Power serves the city limits. When comparing two homes with Idaho Falls mailing addresses, confirm the provider for each property before comparing their utility bills.','Idaho Falls Power','https://www.ifpower.org/about-us/',
-['Compare actual usage','Ask for a full year of electric and gas bills. Compare winter usage separately so a low summer bill doesn’t hide the cost of heating a large home.'],
-['Walk the garage','If you plan to weld, charge a vehicle or heat a shop, photograph the panel label and outlet locations with permission. Have an electrician price the work before relying on an outlet.'],
-['Check the route','Drive from the property to your usual destination at the time you normally leave. If your route crosses the Snake River, try a second crossing on the return trip.']],
-['Rexburg','39097','Check how the driveway, garage and winter parking rules work together before you buy.','Where will the cars go when it snows?','Rexburg publishes seasonal restrictions on overnight street parking. Start with the city notice and confirm this winter’s dates and any exceptions before counting street spaces.','City of Rexburg winter parking notice','https://www.rexburg.id.gov/article/1944003',
-['Measure usable depth','Measure from the closed garage door to the first obstruction. A water heater, stairs or shelving can take away the last few feet a pickup needs.'],
-['Plan for snow storage','Look for a place to pile snow that leaves room for a second vehicle. Check the slope from the driveway to the garage and where runoff will go.'],
-['Read the maintenance terms','For an attached home, ask who clears the driveway and sidewalks, how quickly they respond and which costs are covered by dues.']],
-['Rigby','39387','Separate the land you can buy from the space you can actually use for a shop.','Which office answers your building question?','Jefferson County handles building permits for Rigby, but its land-use jurisdiction covers unincorporated areas. Confirm which office handles zoning for your specific parcel before laying out a shop.','Jefferson County planning and building','https://www.jcgov.us/231/Planning-Zoning-Building',
-['Draw the footprint','Mark the proposed building, door swing, approach and trailer turning space on a parcel map. Allow room to back out without crossing a neighboring lot.'],
-['Locate buried systems','Request available well and septic records where applicable. Plot the drainfield, replacement area, existing lines and easements before choosing a building site.'],
-['Verify the intended use','Describe the actual activity to the zoning office. Storing a camper, repairing your own vehicles and operating a commercial shop are different questions. Check private covenants too.']],
-['Ammon','1120','Compare connected homes by installation status, ongoing costs and the rooms where you need service.','Is fiber installed at this address?','Ammon operates an open-access fiber network with a choice of providers. A nearby connection does not establish that the house you are touring is connected. Confirm service at the exact address.','City of Ammon network overview','https://cityofammon.us/about/',
-['Trace the connection','Ask the seller to point out the fiber terminal and where the line enters the home. Check whether the intended office has a wired connection.'],
-['Separate the charges','Request the latest service statement. Ask the city and provider about installation costs, infrastructure payments and recurring service charges that would apply to you.'],
-['Check the handoff','Confirm what equipment stays and how to activate service. If you work remotely, ask whether an installation appointment is needed after closing.']],
-['Blackfoot','4286','Compare city services and private systems before choosing between an in-town house and a larger parcel.','What does the monthly utility bill cover?','Blackfoot combines water, sewer and garbage on its municipal bill. Ask which services reach the property and which are separately arranged before comparing it with a home outside city service.','City of Blackfoot utility billing','https://www.cityofblackfoot.org/170/Utility-Billing',
-['Read a summer bill','Compare summer water use with winter use. Ask how the lawn is watered and whether irrigation costs appear on a separate statement.'],
-['Review private systems','If the home uses a well or septic system, request available service records, equipment ages and recent test results. Budget for inspections specific to those systems.'],
-['Compare annual costs','List recurring utility charges and separate one-time setup fees. For equipment you would own, obtain local repair or replacement estimates rather than assuming no monthly bill means no expense.']]
+  [
+    "Idaho Falls",
+    "22399",
+    "Explore Idaho Falls homes on both sides of the Snake River, from streets near the downtown River Walk to neighborhoods farther east and west.",
+    "When Idaho Falls was Eagle Rock",
+    "Before there was a downtown, there was a river crossing. Travelers headed north to the Montana goldfields crossed the Snake River here, and Matt Taylor built a bridge at the settlement known as Eagle Rock. In 1891, residents voted to change the town’s name to Idaho Falls. You can still trace the shape of that early town by following the river through downtown.",
+    "Explore the Friendship Garden",
+    "https://www.idahofallsidaho.gov/1248/Japanese-Friendship-Garden",
+    [
+      "The River Walk",
+      "Start along the falls on River Parkway. Cross Broadway Bridge and look back toward the west bank for a different view of the cascades."
+    ],
+    [
+      "An island garden",
+      "In the middle of the Snake, the Japanese Friendship Garden has a stone lantern from Tokai-Mura, Japan. Look for the winding path across the pond."
+    ],
+    [
+      "Downtown on foot",
+      "From the river, head east along Broadway and turn onto Park Avenue. Walk the blocks around the Colonial Theater to see the old commercial district."
+    ],
+    [
+      "Across the Snake",
+      "If you’re comparing homes on opposite banks, try the Broadway and Pancheri crossings. The nearest bridge can make a bigger difference to your drive than the mileage suggests."
+    ]
+  ],
+  [
+    "Rexburg",
+    "39097",
+    "Explore Rexburg real estate from downtown and the BYU–Idaho campus to the residential streets climbing the hill above Main Street.",
+    "From a frontier academy to a college town",
+    "In 1883, settlers led by Thomas E. Ricks established a community in the Upper Snake River Valley. Five years later, Bannock Stake Academy opened. The school became Ricks College and, in 2001, BYU–Idaho. A walk south from Main Street toward campus takes you through the part of town where that history is still most visible.",
+    "Read the city’s history",
+    "https://www.rexburg.org/o/cor/page/history",
+    [
+      "The Tabernacle",
+      "Built in 1911, the Rexburg Tabernacle survived the 1976 Teton Dam flood. Its facade on Center Street is one of downtown’s most recognizable landmarks."
+    ],
+    [
+      "The campus hill",
+      "Walk uphill from downtown toward the university. If you’re considering a nearby home, try the return trip as well to see how the grade changes block by block."
+    ],
+    [
+      "Porter Park",
+      "West of campus, look for the Idaho Centennial Carousel in Porter Park. In summer, combine a ride with a stop at the splash pad."
+    ],
+    [
+      "Main Street",
+      "Start at Main and Center and head west past the storefronts. Keep going toward U.S. 20 to see how downtown connects to the highway out of town."
+    ]
+  ],
+  [
+    "Rigby",
+    "39387",
+    "Browse Rigby homes and land between Idaho Falls and Rexburg, then explore Main Street, Rigby Lake and the farm roads beyond town.",
+    "How a farm field helped inspire television",
+    "Founded in 1884, Rigby became an incorporated town in 1903. A young Philo Farnsworth later pictured a way to build a television image one line at a time, much like the parallel rows of a plowed field. That connection between farming and invention explains the “Birthplace of Television” nickname you’ll see around town.",
+    "Explore Rigby’s history",
+    "https://cityofrigby.gov/city-overview/",
+    [
+      "Farnsworth’s idea",
+      "Visit the Farnsworth TV and Pioneer Museum at 118 W 1st S. Its exhibits bring early television equipment and the everyday tools of pioneer life under one roof."
+    ],
+    [
+      "Main Street",
+      "Start at Main and State streets and explore the storefronts on foot. Rigby also serves as the Jefferson County seat, with the courthouse on Courthouse Way."
+    ],
+    [
+      "Rigby Lake",
+      "Just north of town, Jefferson County Lake is better known locally as Rigby Lake. The sandy beach makes it a natural stop on a summer afternoon."
+    ],
+    [
+      "Along U.S. 20",
+      "Rigby sits between two larger destinations. From a home outside town, follow the actual route to the highway before heading south to Idaho Falls or north to Rexburg."
+    ]
+  ],
+  [
+    "Ammon",
+    "1120",
+    "Explore homes east of Idaho Falls, from the streets around McCowin Park to the rising ground toward the foothills.",
+    "Before Ammon, there was South Iona",
+    "The village that grew into Ammon was first called South Iona. In 1893, the local Latter-day Saint congregation adopted the name Ammon, a name that stuck. Today, Ammon meets Idaho Falls along its western edge. Head east from the busy storefronts on Hitt Road and the foothills come into view.",
+    "Read the Ammon historical marker",
+    "https://www.hmdb.org/m.asp?m=140511",
+    [
+      "Hitt Road",
+      "Hitt Road also goes by South 25th East. You’ll see both names as you explore the shops and restaurants near the intersection with 17th Street."
+    ],
+    [
+      "McCowin Park",
+      "Take a lap around this 18-acre park on the walking paths. The pool, splash pad, pickleball courts and ball fields give you plenty of reasons to come back."
+    ],
+    [
+      "Ammon Road",
+      "Follow 17th Street east to Ammon Road, then turn south toward City Hall. It’s a short route from the shopping district into the heart of town."
+    ],
+    [
+      "Toward the hills",
+      "Continue east on Sunnyside Road to see the valley from higher ground. On the return trip, look west for a sense of how Ammon and Idaho Falls fit together."
+    ]
+  ],
+  [
+    "Blackfoot",
+    "4286",
+    "Discover Blackfoot homes and land between Idaho Falls and Pocatello, with stops along the old rail corridor and the trails at Jensen Grove.",
+    "From railroad depot to potato museum",
+    "In 1913, the Oregon Short Line Railroad finished a gray stone depot on Northwest Main Street. Passengers and freight once moved through the station. Years later, local growers, industry leaders and public officials found a second use for it. Today the Idaho Potato Museum tells the story of the crop that helped put Blackfoot on the map.",
+    "Read the depot’s story",
+    "https://www.idahopotatomuseum.com/the-idahos-world-potato-exposition/the-idahos-world-potato-exposition/",
+    [
+      "Northwest Main",
+      "Look for the giant baked potato outside the old station at 130 NW Main. From there, follow the tracks on the downtown street map to see how the railroad shaped the blocks."
+    ],
+    [
+      "Jensen Grove",
+      "Start at the pond at Jensen Grove Park on the south end of the Blackfoot Greenbelt. Follow the path north to explore beyond the waterfront."
+    ],
+    [
+      "Fair week",
+      "The Eastern Idaho State Fair brings a different pace to the streets around the fairgrounds on Park Street. Visit during fair week for a taste of that annual tradition."
+    ],
+    [
+      "Two directions on I-15",
+      "Blackfoot sits between Idaho Falls to the north and Pocatello to the south. Compare the drive from downtown and Jensen Grove to your usual interstate entrance."
+    ]
+  ]
 ];
 for(const [city,id,intro,question,body,label,source,...cards] of data){
 const slug=city.toLowerCase().replaceAll(' ','-');
-cards.push({
-  'Idaho Falls':['Check outbuildings','Ask whether the shop has its own meter. Confirm which bills cover the house, exterior lighting and any heated detached space.'],
-  Rexburg:['Test a full driveway','Sketch where every vehicle will sit with the garage doors open. Check whether guests could park without blocking the sidewalk or a shared drive.'],
-  Rigby:['Check the approach','Measure the driveway at its narrowest point and allow for gates, culverts and overhead lines. Compare the clearance with your tallest trailer.'],
-  Ammon:['Look beyond the router','Walk the basement, garage and any detached workspace. Ask which access points belong to the seller and what would stay with the house.'],
-  Blackfoot:['Plan the transfer','Check the service start date against possession. Ask how the final meter reading will be handled so you can distinguish prior use from your first billing period.']
-}[city]);
 const title=city+', ID Homes for Sale | Stimpson Realty';
 const search='https://search.stimpsonrealty.com/idx/results/listings?idxID=b370&amp;ccz=city&amp;city%5B%5D='+id+'&amp;srt=newest&amp;pt=';
 const html=template.replace(/<title>.*?<\/title>/,'<title>'+title+'</title>')
@@ -44,7 +142,7 @@ const html=template.replace(/<title>.*?<\/title>/,'<title>'+title+'</title>')
 <section class="page-hero"><div class="eyebrow">EAST IDAHO REAL ESTATE</div>
 <h1 class="buy-hero-title"><span class="buy-line buy-line-white">${city}, ID</span><span class="buy-line buy-line-gold">Homes for sale</span></h1>
 <p>${intro}</p><div class="actions"><a class="btn gold" href="${search}1">Search ${city} homes</a><a class="btn ghost" href="${search}4">Browse land</a></div></section>
-<section class="content buy-intro"><div class="eyebrow">BEFORE YOU TOUR</div><h2>${question}</h2>
+<section class="content buy-intro"><div class="eyebrow">LOCAL HISTORY</div><h2>${question}</h2>
 <p class="lead">${body} <a href="${source}">${label} →</a></p>
 <div class="buy-process">${cards.map(([name,copy],i)=>'<div class="process-card"><span>0'+(i+1)+'</span><h3>'+name+'</h3><p>'+copy+'</p></div>').join('')}</div>
 <div class="actions"><a class="btn gold" href="/guide">Get the buyer’s guide</a><a class="btn" href="/sell#valuation">What’s my home worth?</a></div></section>
