@@ -26,6 +26,13 @@ const data=[
 ];
 for(const [city,id,intro,question,body,label,source,...cards] of data){
 const slug=city.toLowerCase().replaceAll(' ','-');
+cards.push({
+  'Idaho Falls':['Check outbuildings','Ask whether the shop has its own meter. Confirm which bills cover the house, exterior lighting and any heated detached space.'],
+  Rexburg:['Test a full driveway','Sketch where every vehicle will sit with the garage doors open. Check whether guests could park without blocking the sidewalk or a shared drive.'],
+  Rigby:['Check the approach','Measure the driveway at its narrowest point and allow for gates, culverts and overhead lines. Compare the clearance with your tallest trailer.'],
+  Ammon:['Look beyond the router','Walk the basement, garage and any detached workspace. Ask which access points belong to the seller and what would stay with the house.'],
+  Blackfoot:['Plan the transfer','Check the service start date against possession. Ask how the final meter reading will be handled so you can distinguish prior use from your first billing period.']
+}[city]);
 const title=city+', ID Homes for Sale | Stimpson Realty';
 const search='https://search.stimpsonrealty.com/idx/results/listings?idxID=b370&amp;ccz=city&amp;city%5B%5D='+id+'&amp;srt=newest&amp;pt=';
 const html=template.replace(/<title>.*?<\/title>/,'<title>'+title+'</title>')
