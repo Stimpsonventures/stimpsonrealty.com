@@ -52,4 +52,25 @@ const html=template.replace(/<title>.*?<\/title>/,'<title>'+title+'</title>')
 if(!html.includes('noindex')||!html.includes(search+'1')||html.includes('A better home'))throw Error(slug);
 fs.writeFileSync('site/'+slug+'.html',html);
 }
+
+const topics=[
+['east-idaho-land','Residential land','Compare lots in East Idaho','Bring the same floor plan to each parcel. Compare the cost of getting from the road to the front door before ranking lots by asking price.',4,[
+['Sketch the usable area','Ask for a survey and utility easements. Mark the house, driveway, any required setbacks and a future shop. Have the local planning office review your intended use.'],
+['Locate service points','Ask each provider where service actually ends. Measure from that point to your proposed building and request a written extension estimate.'],
+['Check access in winter','Who maintains the approach after a storm? Ask for the road agreement and walk the route a plow would take. Mark where the snow can go.'],
+['Compare the same scope','Add site preparation, access and utility estimates to each price. A lot listed $15,000 lower with $22,000 more site work would cost $7,000 more before construction.']]],
+['east-idaho-homes-with-shops','Homes with shops','Will your equipment fit?','Start with residential listings in your preferred East Idaho city. Send Zach the dimensions of your longest trailer and tallest vehicle to narrow the list to properties worth touring.',1,[
+['Measure the opening','Measure the clear height under the fully raised door and the width between the tracks. Include roof racks, antennas and any equipment mounted above the cab.'],
+['Walk the approach','Sketch the turn from the street with the trailer attached. Check the gate, fence corners, slope and room to straighten out before backing in.'],
+['Check the working space','Subtract shelving, workbenches and stairs from the interior dimensions. A 28-foot bay with a 3-foot bench leaves only 25 feet before allowing room to walk.'],
+['Confirm the intended use','List your tools and heating needs for an electrician. Ask the relevant city or county and any association about the specific work you plan to do.']]]
+];
+for(const [slug,name,question,intro,type,cards] of topics){
+ const title=name+' in East Idaho | Stimpson Realty';
+ const links=data.map(([city,id])=>'<div class="process-card"><h3>'+city+'</h3><p><a href="https://search.stimpsonrealty.com/idx/results/listings?idxID=b370&amp;ccz=city&amp;city%5B%5D='+id+'&amp;srt=newest&amp;pt='+type+'">Browse '+(type===4?'residential land':'all homes')+' →</a></p><p><a href="/'+city.toLowerCase().replaceAll(' ','-')+'">Read the city guide →</a></p></div>').join('');
+ const main='<main><section class="page-hero"><div class="eyebrow">EAST IDAHO BUYER GUIDE</div><h1 class="buy-hero-title">'+name+'</h1><p>'+intro+'</p><div class="actions"><a class="btn gold" href="#cities">Browse by city</a><a class="btn ghost" href="/contact">Ask Zach</a></div></section><section class="content buy-intro"><h2>'+question+'</h2><div class="buy-process">'+cards.map(([h,p],i)=>'<div class="process-card"><span>0'+(i+1)+'</span><h3>'+h+'</h3><p>'+p+'</p></div>').join('')+'</div></section><section id="cities" class="content buy-intro"><h2>Search by city</h2><p class="lead">'+(type===4?'These searches include residential land. Confirm buildability for each parcel.':'These searches include all homes. Check listing details for a shop or request a tailored search.')+'</p><div class="buy-process">'+links+'</div></section><section class="cta-band"><h2>Have a property in mind?</h2><a class="btn" href="/contact">Send Zach the address</a></section></main>';
+ const html=template.replace(/<title>.*?<\/title>/,'<title>'+title+'</title>').replace(/<meta (?:name="description"|property="og:description") content="[^"]*">/g,m=>m.replace(/content="[^"]*"/,'content="'+intro+'"')).replace(/<meta property="og:title"[^>]+>/,'<meta property="og:title" content="'+title+'">').replaceAll('https://stimpsonrealty.com/buy"','https://stimpsonrealty.com/'+slug+'"').replace('</head>','<meta name="robots" content="noindex,nofollow"></head>').replace(/<main>[\s\S]*?<\/main>/,()=>main);
+ if(!html.includes(links)||!html.includes('noindex,nofollow'))throw Error(slug);
+ fs.writeFileSync('site/'+slug+'.html',html);
+}
 }
