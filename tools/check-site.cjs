@@ -65,8 +65,40 @@ guide.handlers['sr-guide-saved']();
 verify(guide.events.at(-1)[2].form_type==='buyer_guide','Guide conversion');
 guide.handlers.click({target:{closest:()=>({href:'tel:+17047753208'})}});
 verify(guide.events.at(-1)[1]==='phone_click','Agent phone click');
+for(const [href,kind] of [['https://search.stimpsonrealty.com/idx/results/listings?city=PRIVATE','listing_search'],['mailto:stimpsonventures@gmail.com','email_click']]){
+  const page=visit('resources');
+  page.handlers.click({target:{closest:selector=>selector==='a[href]'?{href}:null}});
+  verify(page.events.at(-1)[1]===kind&&!JSON.stringify(page.events).includes('PRIVATE'),'Outbound tracking '+kind);
+}
 for(const page of [visit('guide','',true),visit('guide-thank-you','?token=PRIVATE'),visit('guide','',false,'preview.invalid'),visit('sell','?address=PRIVATE')])
   verify(!page.events.length,'Tracking exclusion failed');
 if(process.argv.includes('--generate')) fs.writeFileSync('site/sitemap.xml',xml);
 else verify(read('site/sitemap.xml').trim()===xml.trim(),'Sitemap out of date');
 console.log('Passed sitemap, metadata, build, lead event and privacy checks.');
+
+// Exercise both contexts without publishing or writing to disk.
+const generateGuides=new Function('require','process',read('tools/preview-cities.cjs'));
+for(const CONTEXT of ['production','deploy-preview']){
+  const files={'site/sitemap.xml':xml};
+  const mock={readFileSync:path=>files[path]??read(path),writeFileSync:(path,value)=>{files[path]=value;},existsSync:path=>Object.hasOwn(files,path)};
+  const modules=name=>{verify(name==='node:fs','Unexpected guide dependency');return mock;};
+  generateGuides(modules,{env:{CONTEXT}});
+  const guides=Object.keys(files).filter(path=>path.endsWith('.html')&&path!=='site/resources.html');
+  verify(guides.length===39,'Guide count');
+  const allowed=new Set([...paths,...guides.map(path=>path.slice(4,-5))]);
+  const names=new Set(titles),summaries=new Set(descriptions);
+  build(modules);
+  for(const path of guides){
+    const route=path.slice(4,-5), html=files[path], url=origin+route;
+    const schema=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    verify(schema.url===url&&html.includes('rel="canonical" href="'+url+'"'),'Guide canonical '+path);
+    verify(schema.name&&schema.description&&!names.has(schema.name)&&!summaries.has(schema.description),'Guide metadata '+path);
+    names.add(schema.name);summaries.add(schema.description);
+    verify(html.split('id="sr-ga4"').length===2&&html.match(/<h1[ >]/g)?.length===1,'Guide markup '+path);
+    verify(html.includes('noindex')===(CONTEXT==='deploy-preview'),'Robots '+path);
+    verify(files['site/sitemap.xml'].includes('<loc>'+url+'</loc>')===(CONTEXT==='production'),'Sitemap '+path);
+    verify(files['site/resources.html'].includes('href="'+route+'"'),'Orphan '+path);
+    for(const m of html.matchAll(/<a\b[^>]*href="(\/[^"?#]*)/g))verify(allowed.has(m[1].replace(/\.html$/,'').replace(/^\/index$/,'/')),'Invalid link '+m[1]);
+  }
+}
+console.log('Validated 39 guides in production and preview builds.');
