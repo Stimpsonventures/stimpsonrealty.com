@@ -1,6 +1,9 @@
 // Netlify build only. Keep tracking out of IDX wrappers and unverified confirmation visits.
 const fs = require('node:fs');
 const pages = 'index about buy contact financing guide homes privacy resources reviews sell submission-received'.split(' ');
+for(const slug of 'idaho-falls ammon rigby rexburg blackfoot east-idaho-land east-idaho-homes-with-shops'.split(' ')){
+  if(fs.existsSync && fs.existsSync('site/'+slug+'.html')) pages.push(slug);
+}
 const tag = `<script id="sr-ga4">
 (function () {
   if (!['stimpsonrealty.com', 'www.stimpsonrealty.com'].includes(location.hostname) ||
