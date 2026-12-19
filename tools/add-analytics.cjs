@@ -1,7 +1,7 @@
 // Netlify build only. Keep tracking out of IDX wrappers and unverified confirmation visits.
 const fs = require('node:fs');
 const pages = 'index about buy contact financing guide homes privacy resources reviews sell submission-received'.split(' ');
-for(const slug of 'idaho-falls ammon rigby rexburg blackfoot east-idaho-land east-idaho-homes-with-shops'.split(' ')){
+for(const slug of 'idaho-falls ammon rigby rexburg blackfoot east-idaho-land east-idaho-homes-with-shops shelley sugar-city st-anthony pocatello island-park iona ucon ririe roberts menan lewisville swan-valley arco east-idaho-homes-with-acreage idaho-falls-new-construction east-idaho-horse-properties east-idaho-rv-parking east-idaho-investment-properties idaho-falls-homes-under-350000 east-idaho-luxury-homes east-idaho-waterfront east-idaho-cabins east-idaho-homes-with-suites east-idaho-farms-and-ranches cost-of-living-idaho-falls moving-to-idaho-falls idaho-falls-home-value selling-a-home-in-idaho first-time-homebuyer-idaho idaho-falls-vs-rexburg when-to-sell-east-idaho building-vs-buying-east-idaho'.split(' ')){
   if(fs.existsSync && fs.existsSync('site/'+slug+'.html')) pages.push(slug);
 }
 const tag = `<script id="sr-ga4">
@@ -62,6 +62,11 @@ const tag = `<script id="sr-ga4">
       gtag('event','generate_lead',{form_type:'buyer_guide'});
     }, {once:true});
     document.addEventListener('click', function (event) {
+      const destination = event.target.closest?.('a[href]')?.href;
+      if (destination && destination.startsWith('https://search.stimpsonrealty.com/idx/results/'))
+        gtag('event','listing_search',{guide_page:page});
+      if (destination === 'mailto:stimpsonventures@gmail.com')
+        gtag('event','email_click',{contact_type:'agent'});
       const link = event.target.closest?.('a[href^="tel:"]');
       if (link && link.href.replace(/[^0-9]/g,'').replace(/^1/,'') === '7047753208')
         gtag('event','phone_click',{contact_type:'agent'});
