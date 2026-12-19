@@ -1,6 +1,18 @@
-// Review only. Never create these routes on production or branch deploys.
-if(process.env.CONTEXT==='deploy-preview'){
-const fs=require('node:fs');
+// Publish approved guides only on production. Previews remain noindex.
+const production=process.env.CONTEXT==='production';
+if(production || process.env.CONTEXT==='deploy-preview'){
+const fs=require("node:fs");
+const published=[];
+function save(slug,html){
+ if(production){
+  html=html.replace('<meta name="robots" content="noindex,nofollow">','');
+  const url='https://stimpsonrealty.com/'+slug;
+  if(!html.includes('rel="canonical" href="'+url+'"') || /noindex/i.test(html) || published.includes(url)) throw Error('Invalid guide '+slug);
+  published.push(url);
+ }
+ fs.writeFileSync('site/'+slug+'.html',html);
+}
+
 const template=fs.readFileSync('site/buy.html','utf8');
 const data=[
   [
@@ -148,7 +160,7 @@ const html=template.replace(/<title>.*?<\/title>/,'<title>'+title+'</title>')
 <div class="actions"><a class="btn gold" href="/guide">Get the buyer’s guide</a><a class="btn" href="/sell#valuation">What’s my home worth?</a></div></section>
 <section class="cta-band"><h2>Have a question about a property in ${city}?</h2><a class="btn" href="/contact">Let’s Talk</a></section></main>`);
 if(!html.includes('noindex')||!html.includes(search+'1')||html.includes('A better home'))throw Error(slug);
-fs.writeFileSync('site/'+slug+'.html',html);
+save(slug,html);
 }
 
 const topics=[
@@ -169,6 +181,14 @@ for(const [slug,name,question,intro,type,cards] of topics){
  const main='<main><section class="page-hero"><div class="eyebrow">EAST IDAHO BUYER GUIDE</div><h1 class="buy-hero-title">'+name+'</h1><p>'+intro+'</p><div class="actions"><a class="btn gold" href="#cities">Browse by city</a><a class="btn ghost" href="/contact">Ask Zach</a></div></section><section class="content buy-intro"><h2>'+question+'</h2><div class="buy-process">'+cards.map(([h,p],i)=>'<div class="process-card"><span>0'+(i+1)+'</span><h3>'+h+'</h3><p>'+p+'</p></div>').join('')+'</div></section><section id="cities" class="content buy-intro"><h2>Search by city</h2><p class="lead">'+(type===4?'These searches include residential land. Confirm buildability for each parcel.':'These searches include all homes. Check listing details for a shop or request a tailored search.')+'</p><div class="buy-process">'+links+'</div></section><section class="cta-band"><h2>Have a property in mind?</h2><a class="btn" href="/contact">Send Zach the address</a></section></main>';
  const html=template.replace(/<title>.*?<\/title>/,'<title>'+title+'</title>').replace(/<meta (?:name="description"|property="og:description") content="[^"]*">/g,m=>m.replace(/content="[^"]*"/,'content="'+intro+'"')).replace(/<meta property="og:title"[^>]+>/,'<meta property="og:title" content="'+title+'">').replaceAll('https://stimpsonrealty.com/buy"','https://stimpsonrealty.com/'+slug+'"').replace('</head>','<meta name="robots" content="noindex,nofollow"></head>').replace(/<main>[\s\S]*?<\/main>/,()=>main);
  if(!html.includes(links)||!html.includes('noindex,nofollow'))throw Error(slug);
- fs.writeFileSync('site/'+slug+'.html',html);
+ save(slug,html);
+}
+if(production){
+ const file='site/sitemap.xml';
+ const xml=fs.readFileSync(file,'utf8');
+ const entries=published.map(url=>'<url><loc>'+url+'</loc></url>').join('\n');
+ const updated=xml.replace('</urlset>',entries+'\n</urlset>');
+ if(published.length!==7 || new Set(updated.match(/<loc>[^<]+/g)).size!==18) throw Error('Incomplete sitemap');
+ fs.writeFileSync(file,updated);
 }
 }
