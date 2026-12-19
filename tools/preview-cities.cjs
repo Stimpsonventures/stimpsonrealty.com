@@ -189,8 +189,8 @@ const resource=fs.readFileSync(resourceFile,'utf8');
 const marker='<section class="v6-section light reveal sr-market-light">';
 const guideLink=(slug,label)=>'<a class="v6-btn" href="/'+slug+'">'+label+' →</a>';
 const cityLinks=data.map(([city])=>guideLink(city.toLowerCase().replaceAll(' ','-'),city));
-const topicLinks=topics.map(([slug,name])=>guideLink(slug,name));
-const directory='<section class="v6-section light" aria-labelledby="local-guides"><div class="v6-kicker">EAST IDAHO</div><h2 class="v6-title" id="local-guides">Explore local real estate guides</h2><p class="v6-copy">Get to know each town, browse listings or plan a tour of land and homes with shops.</p><div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px">'+cityLinks.concat(topicLinks).join('')+'</div></section>';
+const topicLinks=topics.map(([slug,name])=>guideLink(slug,name==='Residential land'?'Residential Land':'Homes With Shops'));
+const directory='<section class="v6-section light" aria-labelledby="local-guides"><div class="v6-kicker">EAST IDAHO</div><h2 class="v6-title" id="local-guides">Explore local real estate guides</h2><p class="v6-copy">Explore five towns, browse local listings and see what to look for when buying land or a home with a shop.</p><div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px">'+cityLinks.concat(topicLinks).join('')+'</div></section>';
 if(!resource.includes(marker)) throw Error('Missing resources directory placement');
 if(!resource.includes('id="local-guides"')) fs.writeFileSync(resourceFile,resource.replace(marker,directory+marker));
 if(production){
