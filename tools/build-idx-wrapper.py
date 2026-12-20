@@ -21,16 +21,8 @@ footer = re.search(r"<footer>.*?</footer>", src, re.S).group(0)
 mobile = re.search(r"<div class=\"mobile-actions\">.*?</div>", src, re.S).group(0)
 
 chrome = header + "\n@@IDX@@\n" + footer + mobile
-# Embedded base64 logos -> hosted files (header and footer artwork differ).
-import base64, hashlib
-def extract(m):
-    ext = {"jpeg": "jpg", "svg+xml": "svg"}.get(m.group(1), m.group(1))
-    data = base64.b64decode(m.group(2))
-    name = "logo-%s.%s" % (hashlib.sha1(data).hexdigest()[:8], ext)  # same artwork -> one file
-    (ROOT / "site/assets" / name).write_bytes(data)
-    return 'src="%s/assets/%s"' % (BASE, name)
-chrome, n = re.subn(r'src="data:image/([a-z+]+);base64,([^"]+)"', extract, chrome)
-assert n == 2, "expected nav + footer logo, found %d" % n
+# Search Homes now uses the same hosted artwork as the rest of the site.
+assert chrome.count('alt="Stimpson Realty"') == 2, "expected nav and footer logos"
 # Relative links and assets -> absolute.
 chrome = re.sub(r'(href|src)="(?!https?:|//|#|mailto:|tel:|data:)([^"]*)"', lambda m: '%s="%s/%s"' % (m.group(1), BASE, m.group(2)), chrome)
 styles = re.sub(r"url\((['\"]?)(assets/)", lambda m: "url(%s%s/%s" % (m.group(1), BASE, m.group(2)), styles)

@@ -107,8 +107,8 @@ section{position:relative}.v6-section::before,.content::before{content:'';positi
 .card,.resource-card,.review-card,.area-card,.tool-card,.listing-card,.v6-card,[class*="card"]{transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s,border-color .35s}
 @media(hover:hover) and (pointer:fine){.card:hover,.resource-card:hover,.review-card:hover,.tool-card:hover,.listing-card:hover,.v6-card:hover,[class*="card"]:hover{transform:translateY(-5px);box-shadow:0 18px 44px rgba(0,0,0,.10);border-color:rgba(216,166,37,.45)!important}}
 /* editorial image motion */
-img{transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .5s}figure,.area-card,[class*="photo"],[class*="image"]{overflow:hidden}
-@media(hover:hover) and (pointer:fine){figure:hover img,.area-card:hover img,[class*="photo"]:hover img,[class*="image"]:hover img{transform:scale(1.025)}}
+img{transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .5s}figure,.area-card,body [class*="photo"],body [class*="image"]{overflow:hidden}
+@media(hover:hover) and (pointer:fine){figure:hover img,.area-card:hover img,body [class*="photo"]:hover img,body [class*="image"]:hover img{transform:scale(1.025)}}
 /* refined buttons */
 .btn,a.btn,button{transition:transform .25s,background-color .25s,color .25s,border-color .25s,box-shadow .25s}
 @media(hover:hover) and (pointer:fine){.btn:hover,a.btn:hover,button:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.14)}}
