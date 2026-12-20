@@ -18,6 +18,18 @@
     status.textContent = '';
     link.hidden = false;
   }, 8000);
+  // IDX sends height notifications only to the canonical site. Other hosts
+  // need a scrollable frame once loaded, including local and Netlify previews.
+  if (location.origin !== 'https://stimpsonrealty.com') {
+    frame.addEventListener('load', () => {
+      if (frame.style.visibility === 'visible' || !frame.src) return;
+      clearTimeout(fallback);
+      status.textContent = '';
+      frame.style.height = '560px';
+      frame.style.visibility = 'visible';
+      link.hidden = false;
+    }, {once:true});
+  }
   window.addEventListener('message', event => {
     if (event.origin !== origin || event.source !== frame.contentWindow) return;
     const height = event.data?.searchHeight;
